@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+/* @import url("https://fonts.googleapis.com/css2?family=Google+Sans&display=swap"); */
+body {
+  font-family: "Inter", sans-serif;
+  scroll-behavior: smooth;
+
+}
+
+/* Scrollbar styling for dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #121212;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #3a3a3a;
+  border-radius: 10px;
+  border: 2px solid #121212;
+}
+
+html {
+  scroll-behavior: smooth;
+}

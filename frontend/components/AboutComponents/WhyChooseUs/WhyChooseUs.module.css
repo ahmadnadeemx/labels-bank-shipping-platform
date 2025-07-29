@@ -1,0 +1,44 @@
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes pulsePin {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.7;
+  }
+}
+
+.fadeSlideUp {
+  animation: fadeSlideUp 1s ease forwards;
+}
+
+.bounce {
+  animation: bounce 2.5s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.pulsePin {
+  animation: pulsePin 2s ease-in-out infinite;
+  transform-origin: center center;
+}
