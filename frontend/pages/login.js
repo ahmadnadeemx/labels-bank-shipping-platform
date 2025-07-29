@@ -97,7 +97,7 @@ const LoginPage = () => {
         {/* Signup link + button */}
         <div className="flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-0">
           <p className="text-xs sm:text-sm text-gray-700 text-center sm:text-left select-none">
-            Don't have an account?
+            Don&apos;t have an account?
             <MotionLink
               href="/signup"
               className="bg-black  text-white text-xs font-bold px-3 py-2 rounded-full shadow ml-0 sm:ml-2 inline-block transition-transform duration-300"

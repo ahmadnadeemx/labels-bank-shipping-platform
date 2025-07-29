@@ -59,7 +59,7 @@ export default function Custom404() {
           </motion.h2>
 
           <motion.p variants={itemVariants} className="text-lg text-gray-600 mb-8">
-            We couldn't find what you were looking for.
+            We couldn&apos;t find what you were looking for.
           </motion.p>
 
           <motion.div variants={itemVariants} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>

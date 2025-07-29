@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import React from 'react';
+import Image from 'next/image';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -112,7 +113,7 @@ const Navbar = () => {
             className="cursor-pointer"
             onClick={() => handlePageClick('/#home')}
           >
-            <img 
+            <Image 
               alt="Labels Bank logo with black text on white background" 
               className="w-10 h-10 md:w-12 md:h-12" 
               height={60} 

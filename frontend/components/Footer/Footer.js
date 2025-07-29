@@ -1,22 +1,23 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { 
-  FaFacebook, 
-  FaTwitter, 
-  FaDiscord, 
-  FaGithub, 
-  FaDribbble 
+import {
+  FaFacebook,
+  FaTwitter,
+  FaDiscord,
+  FaGithub,
+  FaDribbble,
 } from "react-icons/fa";
 import Link from "next/link";
+import Image from "next/image";
 
 function Footer() {
   const navLinks = [
-    { name: 'Home', href: '/#home' },
-    { name: 'About', href: '/#about' },
-    { name: 'Recharge', href: '/#recharge' },
-    { name: 'Contact', href: '/#contact' },
-    { name: 'Login', href: '/login' },
-    { name: 'Signup', href: '/signup' },
+    { name: "Home", href: "/#home" },
+    { name: "About", href: "/#about" },
+    { name: "Recharge", href: "/#recharge" },
+    { name: "Contact", href: "/#contact" },
+    { name: "Login", href: "/login" },
+    { name: "Signup", href: "/signup" },
   ];
 
   const socialLinks = [
@@ -34,10 +35,12 @@ function Footer() {
           <div className="md:flex md:justify-between">
             <div className="mb-6 md:mb-0">
               <Link href="/#home" className="flex items-center group">
-                <img
+                <Image
                   src="/images/logo.png"
                   className="h-10 me-3"
                   alt="Labels Bank Logo"
+                  height={60}
+                  width={60}
                 />
                 <span className="self-center text-2xl font-semibold whitespace-nowrap relative">
                   <span className="relative">
@@ -47,7 +50,7 @@ function Footer() {
                 </span>
               </Link>
             </div>
-            
+
             <div className="grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-3">
               <div>
                 <h2 className="mb-6 text-sm font-semibold uppercase text-purple-500">
@@ -56,10 +59,7 @@ function Footer() {
                 <ul className="font-medium space-y-2">
                   {navLinks.slice(0, 3).map((link) => (
                     <li key={link.name}>
-                      <Link 
-                        href={link.href} 
-                        className="relative group"
-                      >
+                      <Link href={link.href} className="relative group">
                         <div className="flex items-center">
                           <span className="w-2 h-2 rounded-full bg-transparent group-hover:bg-purple-500 mr-2 transition-all duration-300"></span>
                           <span className="relative">
@@ -72,7 +72,7 @@ function Footer() {
                   ))}
                 </ul>
               </div>
-              
+
               <div>
                 <h2 className="mb-6 text-sm font-semibold uppercase text-purple-500">
                   More
@@ -80,10 +80,7 @@ function Footer() {
                 <ul className="font-medium space-y-2">
                   {navLinks.slice(3).map((link) => (
                     <li key={link.name}>
-                      <Link 
-                        href={link.href} 
-                        className="relative group"
-                      >
+                      <Link href={link.href} className="relative group">
                         <div className="flex items-center">
                           <span className="w-2 h-2 rounded-full bg-transparent group-hover:bg-purple-500 mr-2 transition-all duration-300"></span>
                           <span className="relative">
@@ -96,7 +93,7 @@ function Footer() {
                   ))}
                 </ul>
               </div>
-              
+
               <div>
                 <h2 className="mb-6 text-sm font-semibold uppercase text-purple-500">
                   Follow us
@@ -119,9 +116,9 @@ function Footer() {
               </div>
             </div>
           </div>
-          
+
           <hr className="my-6 border-gray-700 lg:my-8" />
-          
+
           <div className="sm:flex sm:items-center sm:justify-between">
             <span className="text-sm sm:text-center">
               © {new Date().getFullYear()}{" "}
