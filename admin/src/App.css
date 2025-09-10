@@ -1,0 +1,177 @@
+/* Apply to all scrollable elements */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+}
+
+/* WebKit-based browsers (Chrome, Edge, Safari) */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background-color: var(--scroll-track);
+  border-radius: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--scroll-thumb);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scroll-thumb-hover);
+}
+
+/* Light Mode Colors */
+:root {
+  --scroll-track: transparent;
+  --scroll-thumb: #888888;
+  --scroll-thumb-hover: #9ba6b5;
+}
+
+/* Dark Mode Colors */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --scroll-track: transparent;
+    --scroll-thumb: #888888;
+    --scroll-thumb-hover: #5c6673;
+  }
+}
+
+.rotate {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Buttons style */
+.blue_btn {
+  @apply flex items-center justify-center gap-2 px-4 py-2 
+               rounded-lg text-white font-medium
+               bg-gradient-to-r from-blue-500 to-cyan-600 
+               shadow-md hover:shadow-lg 
+               hover:from-blue-600 hover:to-cyan-500
+               focus:outline-none focus:ring-2 focus:ring-blue-400
+               transform hover:-translate-y-0.5
+               transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer;
+}
+
+.red_btn {
+  @apply flex items-center justify-center gap-2 px-4 py-2 
+         rounded-lg text-white font-medium
+         bg-gradient-to-r from-red-600 to-pink-600
+         shadow-md hover:shadow-lg 
+         hover:from-red-500 hover:to-pink-500
+         focus:outline-none focus:ring-2 focus:ring-red-400
+         transform hover:-translate-y-0.5
+         transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer;
+}
+.green_btn {
+  @apply flex items-center justify-center gap-2 px-3 py-1
+         rounded-md text-white font-semibold tracking-wide
+         bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500
+         hover:from-green-400 hover:via-emerald-400 hover:to-teal-400
+         active:scale-95
+         focus:outline-none focus:ring-2 focus:ring-emerald-300/70 focus:ring-offset-1
+         transition-all duration-300 ease-in-out
+         disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer;
+}
+.neutral_btn {
+  @apply px-4 py-2 rounded-lg border border-gray-300 
+         dark:border-gray-600 text-gray-700 dark:text-gray-200 
+         bg-white dark:bg-gray-800 shadow-sm font-medium cursor-pointer
+         hover:bg-gray-100 dark:hover:bg-gray-700 
+         hover:border-gray-400 dark:hover:border-gray-500
+         focus:outline-none focus:ring-2 focus:ring-gray-300 
+         transition-all duration-300;
+}
+
+/* table styling */
+.table_container {
+  @apply overflow-x-auto shadow-md rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 whitespace-nowrap;
+}
+
+.table {
+  @apply table-auto w-full border-collapse text-sm sm:text-base text-gray-700 dark:text-gray-200 whitespace-nowrap;
+}
+
+.thead {
+  @apply bg-gradient-to-r from-blue-500 to-cyan-500 text-white font-semibold text-sm sm:text-base sticky top-0 z-10 shadow-sm whitespace-normal;
+}
+
+.tr {
+  @apply bg-gray-50 text-gray-900 dark:text-gray-100 dark:bg-gray-900 even:bg-gray-100 dark:even:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-200 whitespace-nowrap;
+}
+
+.th {
+  @apply px-6 py-3 text-left uppercase tracking-wider text-xs sm:text-sm font-semibold whitespace-nowrap;
+}
+
+.td {
+  @apply px-6 py-3 border-t border-gray-200 dark:border-gray-700 whitespace-nowrap;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* Text Stylings */
+.text_shimmer {
+  color: transparent;
+  -webkit-text-stroke: 1px #ffff;
+  position: relative;
+  display: inline-block;
+  background-image: linear-gradient(to left, #fff 50%, transparent 50%);
+  background-size: 200% 100%;
+  background-position: 200% 0;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: TextAnimation 4s linear infinite;
+  will-change: background-position;
+}
+
+@keyframes TextAnimation {
+  0% {
+    background-position: 200% 0;
+  }
+  50% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+
+
+
+
+
+
+
+/* Modals Css */
+.modal-backdrop {
+  @apply fixed inset-0 flex items-center justify-center bg-black/40 dark:bg-black/70 backdrop-blur-sm z-[1000];
+}
+
+.modal-container {
+  @apply bg-gradient-to-br from-white to-gray-50 dark:from-gray-900 dark:to-gray-800 p-6 rounded-lg shadow-lg w-full max-w-lg my-auto mx-auto overflow-y-auto max-h-[90vh];
+}

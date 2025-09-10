@@ -1,0 +1,100 @@
+/* Base styles for all buttons */
+.button-base {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  cursor: pointer;  
+  font-weight: 500;
+  font-size: 16px;
+  padding: 0.7em 1.4em;
+  color: white;
+  border: none;
+  letter-spacing: 0.05em;
+  border-radius: 20em;
+  transition: background 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Retain styles while loading */
+.button-base.loading {
+  cursor: not-allowed;
+}
+
+/* Spinner styles */
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top: 3px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+
+
+
+
+
+
+/* Indigo button modifier */
+.indigo-button {
+  background: linear-gradient(0deg, rgba(63, 81, 181, 1) 0%, rgba(92, 107, 192, 1) 100%);
+  box-shadow: 0 0.7em 1.5em -0.5em #3f51b5a0;
+}
+
+.indigo-button:hover {
+  background: linear-gradient(0deg, rgba(57, 73, 171, 1) 0%, rgba(81, 95, 181, 1) 100%);
+  box-shadow: none;
+}
+
+.indigo-button:active {
+  box-shadow: none;
+}
+
+.cancel-button {
+  background: linear-gradient(0deg, #4b5563 0%, #6b7280 100%);
+  box-shadow: 0 0.7em 1.5em -0.5em rgba(107, 114, 128, 0.6);
+  transition: background 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.cancel-button:hover {
+  background: linear-gradient(0deg, #374151 0%, #4b5563 100%);
+  box-shadow: 0 0.9em 2em -0.5em rgba(55, 65, 81, 0.6);
+}
+
+.cancel-button:active {
+  box-shadow: 0 0.4em 1em -0.5em rgba(55, 65, 81, 0.6);
+}
+
+
+
+
+
+
+
+.blue-button {
+  background: linear-gradient(0deg, rgba(33, 150, 243, 1) 0%, rgba(41, 182, 246, 1) 100%);
+  box-shadow: 0 0.7em 1.5em -0.5em rgba(33, 150, 243, 0.7);
+}
+
+.blue-button:hover {
+  background: linear-gradient(0deg, rgba(28, 136, 211, 1) 0%, rgba(33, 150, 243, 1) 100%);
+  box-shadow: none;
+}
+
+.blue-button:active {
+  box-shadow: none;
+}

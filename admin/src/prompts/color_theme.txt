@@ -1,0 +1,50 @@
+
+
+Here’s the overall color scheme for Other page of the of this software. I want that you see this whole component color scheme and convrt the other component color scheme into this color sheme :
+
+Light Mode Color Palette
+Category	Color (Tailwind Class)	Hex Code	Usage Example
+Background	bg-white	#ffffff	Page background, cards
+Surface (Cards/Containers)	bg-white + border-gray-200	#ffffff + #e5e7eb	Tables, panels
+Primary (Accent)	bg-cyan-600 / text-cyan-600	#0891b2	Buttons, highlights
+Secondary	bg-gray-50	#f9fafb	Table headers
+Text (Primary)	text-gray-900	#111827	Headings, body text
+Text (Secondary)	text-gray-500	#6b7280	Subtle text, labels
+Borders	border-gray-300	#d1d5db	Inputs, dividers
+Actions (Edit)	text-blue-600	#2563eb	Edit buttons
+Actions (Delete)	text-red-600	#dc2626	Delete buttons
+Hover States	hover:bg-cyan-700	#0e7490	Button hover
+Dark Mode Color Palette
+Category	Color (Tailwind Class)	Hex Code	Usage Example
+Background	dark:bg-gray-950	#030712	Page background
+Surface (Cards/Containers)	dark:bg-gray-900 + dark:border-cyan-500/20	#111827 + rgba(6, 182, 212, 0.2)	Tables, panels
+Primary (Accent)	dark:from-cyan-600 dark:to-blue-600 (gradient)	#0891b2 → #2563eb	Buttons, highlights
+Secondary	dark:bg-gray-800	#1f2937	Table headers
+Text (Primary)	dark:text-gray-200	#e5e7eb	Headings, body text
+Text (Secondary)	dark:text-cyan-400/70	rgba(34, 211, 238, 0.7)	Subtle text, labels
+Borders	dark:border-gray-700	#374151	Inputs, dividers
+Actions (Edit)	dark:text-blue-400	#60a5fa	Edit buttons
+Actions (Delete)	dark:text-red-400	#f87171	Delete buttons
+Hover States	dark:hover:bg-gray-800/50	rgba(31, 41, 55, 0.5)	Table row hover
+Key Takeaways
+Light Mode:
+
+Clean, high-contrast (white bg, gray-900 text).
+
+Cyan-600 as the primary accent.
+
+Gray-200/300 borders for subtle separation.
+
+Dark Mode:
+
+Deep gray-950 background with cyan-500/20 borders for a futuristic glow.
+
+Gradient buttons (cyan-600 → blue-600) for vibrancy.
+
+Cyan-400 text accents for readability.
+
+
+
+
+Convert this component into above component color scheme : 
+

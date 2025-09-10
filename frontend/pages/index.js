@@ -12,12 +12,7 @@ import ContactForm from "@/components/ContactComponents/ContactForm/ContactForm"
 export default function Home() {
   return (
     <>
-      <Head>
-        <title>LabelsBank</title>
-        <meta name="description" content="Get flat rate shipping labels" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
+     
       <div className="bg-white text-black ">
         <div id="home">
           <Hero />

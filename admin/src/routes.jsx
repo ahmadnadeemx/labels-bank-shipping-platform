@@ -1,0 +1,27 @@
+import {
+  createBrowserRouter,
+  createRoutesFromElements,
+  Route,
+} from "react-router-dom";
+import App from "./App";
+import Home from "./pages/home/Home";
+import Users from "./pages/Users/Users";
+import Login from "./pages/login/Login";
+import NotFoundPage from "./pages/NotFoundPage/NotFoundPage";
+import UpdateUser from "./pages/Users/UpdateUser"; // Add this import
+import User from "./pages/Users/User";
+
+const routes = createBrowserRouter(
+  createRoutesFromElements(
+    <Route path="/" element={<App />}>
+      <Route index element={<Home />} />
+      <Route path="*" element={<NotFoundPage />} />
+      <Route path="/users" element={<Users />} />
+      <Route path="/users/user/:id" element={<User />} />
+      <Route path="/users/edit/:userId" element={<UpdateUser />} /> {/* Add this route */}
+      <Route path="/login" element={<Login />} />
+    </Route>
+  )
+);
+
+export default routes;

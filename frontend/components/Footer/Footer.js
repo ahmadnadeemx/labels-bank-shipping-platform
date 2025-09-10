@@ -9,16 +9,28 @@ import {
 } from "react-icons/fa";
 import Link from "next/link";
 import Image from "next/image";
+import { useAuth } from "@/context/AuthContext";
 
 function Footer() {
-  const navLinks = [
-    { name: "Home", href: "/#home" },
-    { name: "About", href: "/#about" },
-    { name: "Recharge", href: "/#recharge" },
-    { name: "Contact", href: "/#contact" },
-    { name: "Login", href: "/login" },
-    { name: "Signup", href: "/signup" },
-  ];
+  const { isLogin } = useAuth();
+
+  const navLinks = isLogin
+    ? [
+        { name: "Home", href: "/#home" },
+        { name: "About", href: "/#about" },
+        { name: "Recharge", href: "/#recharge" },
+        { name: "Contact", href: "/#contact" },
+        { name: "Dashboard", href: "/dashboard" },
+        { name: "Profile", href: "/profile" },
+      ]
+    : [
+        { name: "Home", href: "/#home" },
+        { name: "About", href: "/#about" },
+        { name: "Recharge", href: "/#recharge" },
+        { name: "Contact", href: "/#contact" },
+        { name: "Login", href: "/login" },
+        { name: "Signup", href: "/signup" },
+      ];
 
   const socialLinks = [
     { icon: <FaFacebook size={20} />, href: "#" },

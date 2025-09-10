@@ -5,12 +5,47 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { useAuth } from "../context/AuthContext"; // ✅ auth context
+import { useRouter } from "next/router"; // ✅ navigation
+import toast from "react-hot-toast"; // ✅ notifications
 
 const LoginPage = () => {
   const MotionLink = motion(Link);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
-  const togglePassword = () => setShowPassword(prev => !prev);
+  const { login, isLogin } = useAuth();
+  const router = useRouter();
+
+  // Redirect if already logged in
+  if (isLogin) {
+    router.push("/");
+  }
+
+  // Toggle password visibility
+  const togglePassword = () => setShowPassword((prev) => !prev);
+
+  // Handle login
+  const handleLogin = async (e) => {
+    e.preventDefault();
+
+    if (!email || !password) {
+      toast.error("Please fill in all fields.");
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      await login(email, password);
+      toast.success("Login successful");
+    } catch (error) {
+      toast.error("Login failed. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   return (
     <div className="bg-white flex flex-col items-center min-h-screen pt-10 px-4 sm:pt-16 sm:px-6 md:pt-20 md:px-8">
@@ -31,6 +66,7 @@ const LoginPage = () => {
 
       {/* Form */}
       <motion.form
+        onSubmit={handleLogin}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, delay: 0.3 }}
@@ -46,16 +82,21 @@ const LoginPage = () => {
           </p>
         </div>
 
+        {/* Email */}
         <input
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
           className="w-full border-b-2 border-gray-300 focus:outline-none focus:border-black mb-5 sm:mb-6 pb-1 text-gray-600 text-sm sm:text-base transition-shadow duration-300"
           placeholder="Email Address"
           required
           type="email"
         />
 
-        {/* Password with eye toggle */}
-        <div className="relative mb-2 sm:mb-3">
+        {/* Password */}
+        <div className="relative mb-5 sm:mb-8">
           <input
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
             className="w-full border-b-2 border-gray-300 focus:outline-none focus:border-black pb-1 text-gray-600 text-sm sm:text-base transition-shadow duration-300 pr-10"
             placeholder="Password"
             required
@@ -69,38 +110,13 @@ const LoginPage = () => {
           </span>
         </div>
 
-        {/* Forgot password */}
-        <div className="flex justify-end mb-4 sm:mb-6">
-          <motion.a
-            className="text-black text-xs sm:text-sm relative inline-block cursor-pointer"
-            whileHover={{ scale: 1.02 }}
-          >
-            <span className="underline-animate">Forgot Password?</span>
-            <style jsx>{`
-              .underline-animate::after {
-                content: "";
-                position: absolute;
-                width: 0;
-                height: 2px;
-                bottom: -2px;
-                left: 0;
-                background-color: currentColor;
-                transition: width 0.3s ease;
-              }
-              .underline-animate:hover::after {
-                width: 100%;
-              }
-            `}</style>
-          </motion.a>
-        </div>
-
         {/* Signup link + button */}
         <div className="flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-0">
           <p className="text-xs sm:text-sm text-gray-700 text-center sm:text-left select-none">
             Don&apos;t have an account?
             <MotionLink
               href="/signup"
-              className="bg-black  text-white text-xs font-bold px-3 py-2 rounded-full shadow ml-0 sm:ml-2 inline-block transition-transform duration-300"
+              className="bg-black text-white text-xs font-bold px-3 py-2 rounded-full shadow ml-0 sm:ml-2 inline-block transition-transform duration-300"
               whileHover={{
                 scale: 1.05,
               }}
@@ -110,14 +126,45 @@ const LoginPage = () => {
           </p>
 
           <motion.button
-            className="bg-black text-white font-bold px-6 py-3 rounded shadow w-full sm:w-auto transition-transform duration-300"
+            className="bg-black text-white font-bold px-6 py-3 rounded shadow w-full sm:w-auto transition-transform duration-300 flex items-center justify-center"
             type="submit"
+            disabled={isLoading}
             whileHover={{
-              scale: 1.05,
-              boxShadow: "0 8px 20px rgba(0,0,0,0.3)",
+              scale: isLoading ? 1 : 1.05,
+              boxShadow: isLoading ? "none" : "0 8px 20px rgba(0,0,0,0.3)",
             }}
           >
-            LOGIN
+            {isLoading ? (
+              <>
+                <svg
+                  className="animate-spin -ml-1 mr-3 h-5 w-5 text-white"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <circle
+                    className="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                  ></circle>
+                  <path
+                    className="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 
+                    0 5.373 0 12h4zm2 
+                    5.291A7.962 7.962 0 014 
+                    12H0c0 3.042 1.135 
+                    5.824 3 7.938l3-2.647z"
+                  ></path>
+                </svg>
+                Logging in...
+              </>
+            ) : (
+              "LOGIN"
+            )}
           </motion.button>
         </div>
       </motion.form>
