@@ -114,17 +114,8 @@ const RechargeBalance = () => {
   };
 
   return (
-    <div className="container bg-white mx-auto px-4 ">
+    <div className="container bg-white mx-auto px-4   ">
       <div className="text-center mb-8">
-        {/* <motion.a 
-          href="#" 
-          className="text-[13px] text-[#3b2e7e] inline-block mb-1 hover:underline transition"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-        >
-          Recharge Options
-        </motion.a> */}
         <motion.h2 
           className="font-extrabold text-xl md:text-2xl lg:text-4xl leading-tight"
           initial={{ opacity: 0, y: 10 }}

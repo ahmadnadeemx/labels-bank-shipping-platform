@@ -21,6 +21,7 @@ const ContactForm = () => {
     }));
   };
 
+
   const handleSubmit = (e) => {
     e.preventDefault();
     setIsSubmitting(true);
@@ -36,6 +37,7 @@ const ContactForm = () => {
       setTimeout(() => setSubmitSuccess(false), 3000);
     }, 1500);
   };
+  
 
   const inputVariants = {
     focus: {

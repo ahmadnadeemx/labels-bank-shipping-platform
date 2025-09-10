@@ -43,7 +43,7 @@ function Footer() {
                   width={60}
                 />
                 <span className="self-center text-2xl font-semibold whitespace-nowrap relative">
-                  <span className="relative">
+                  <span className="relative group-hover:text-purple-500">
                     Labels Bank
                     <span className="absolute left-0 -bottom-1 w-0 h-0.5 bg-purple-500 transition-all duration-300 group-hover:w-full"></span>
                   </span>
@@ -62,7 +62,7 @@ function Footer() {
                       <Link href={link.href} className="relative group">
                         <div className="flex items-center">
                           <span className="w-2 h-2 rounded-full bg-transparent group-hover:bg-purple-500 mr-2 transition-all duration-300"></span>
-                          <span className="relative">
+                          <span className="relative group-hover:text-purple-500">
                             {link.name}
                             <span className="absolute left-0 -bottom-1 w-0 h-0.5 bg-purple-500 transition-all rounded-full duration-300 group-hover:w-full"></span>
                           </span>
@@ -83,7 +83,7 @@ function Footer() {
                       <Link href={link.href} className="relative group">
                         <div className="flex items-center">
                           <span className="w-2 h-2 rounded-full bg-transparent group-hover:bg-purple-500 mr-2 transition-all duration-300"></span>
-                          <span className="relative">
+                          <span className="relative group-hover:text-purple-500">
                             {link.name}
                             <span className="absolute left-0 -bottom-1 w-0 h-0.5 bg-purple-500 transition-all rounded-full duration-300 group-hover:w-full"></span>
                           </span>
@@ -106,7 +106,7 @@ function Footer() {
                       className="relative group"
                       whileHover={{ scale: 1.1 }}
                     >
-                      <span className="text-white group-hover:text-purple-500 transition-colors duration-300 ">
+                      <span className="text-white group-hover:text-purple-500 transition-colors duration-300">
                         {social.icon}
                       </span>
                       <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-purple-500 transition-all duration-300 group-hover:w-full"></span>
