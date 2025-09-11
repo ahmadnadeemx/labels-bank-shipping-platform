@@ -115,8 +115,6 @@ const signupUser = async (req, res) => {
   try {
     const { name, email, password, contactNo, gender } = req.body;
 
-    console.log(name, email, password, contactNo, gender);
-
     if (!name || !email || !password || !contactNo || !gender) {
       return sendErrorResponse(res, "All fields are required.", 400);
     }
@@ -270,7 +268,6 @@ const resendUserOTP = async (req, res) => {
 const handleGetAllUsers = async (req, res) => {
   try {
     let users = await User.find({});
-    console.log("users : ", users);
     const sanitizedUsers = users.map((user) => cleanUserObject(user));
     sendSuccessResponse(res, { users: sanitizedUsers }, "", 200, false);
   } catch (error) {

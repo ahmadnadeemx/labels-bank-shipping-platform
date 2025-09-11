@@ -12,7 +12,14 @@ const { parseToken } = require("./middlewares/authMiddleware");
 // Connect to database
 connectDB(process.env.MONGO_URI);
 
-const app = express(); 
+const app = express();
+
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://localhost:3000",
+  "https://labelsbank.vercel.app",
+  "https://admin-labelsbank.vercel.app",
+];
 
 app.use(
   cors({
@@ -30,7 +37,6 @@ app.use(
 
 // ✅ Handle all preflight requests
 app.options("/*", cors());
-
 
 // Middleware
 app.use(express.json());

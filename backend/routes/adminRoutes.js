@@ -10,6 +10,6 @@ router.post('/login', login);
 router.get('/me', adminMiddleware, loginWithToken);
 
 // POST /api/auth/signup
-router.post('/signup', signup);
+// router.post('/signup', signup);
 
 module.exports = router;

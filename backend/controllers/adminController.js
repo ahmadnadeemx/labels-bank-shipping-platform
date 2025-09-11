@@ -8,7 +8,6 @@ const {
 
 // Login with email/password
 const login = async (req, res) => {
-  console.log("login req : ", req.body)
   try {
     const { email, password } = req.body;
 
