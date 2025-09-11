@@ -90,7 +90,6 @@ export const DeleteModalProvider = ({ children }) => {
   return (
     <DeleteModalContext.Provider value={{ openDeleteModal, closeDeleteModal }}>
       {children}
-      import {(motion, AnimatePresence)} from "framer-motion";
       <AnimatePresence>
         {isOpen && (
           <motion.div

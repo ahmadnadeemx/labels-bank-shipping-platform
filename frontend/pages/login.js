@@ -39,9 +39,9 @@ const LoginPage = () => {
     setIsLoading(true);
     try {
       await login(email, password);
-      toast.success("Login successful");
+      // toast.success("Login successful");
     } catch (error) {
-      toast.error("Login failed. Please try again.");
+      // toast.error("Login failed. Please try again.");
     } finally {
       setIsLoading(false);
     }

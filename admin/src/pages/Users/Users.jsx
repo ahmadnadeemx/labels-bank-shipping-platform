@@ -117,9 +117,7 @@ const Users = () => {
           throw error;
         }
       },
-      () => {
-        console.log("User deletion canceled");
-      }
+      () => {}
     );
   };
 
@@ -502,7 +500,7 @@ const Users = () => {
                               {sortConfig.key === column.key && (
                                 <motion.span
                                   key={column.key} // Ensure unique key for animation
-                                  initial={{ opacity: 0, x: 50   }}
+                                  initial={{ opacity: 0, x: 50 }}
                                   animate={{
                                     opacity: 1,
                                     x: 0,

@@ -92,7 +92,7 @@ const Login = () => {
             <input
               type="email"
               placeholder="Email"
-              className="w-full pl-10 pr-4 py-3 rounded-lg bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-200 placeholder-gray-500 dark:placeholder-cyan-400/70 focus:outline-none focus:ring-2 focus:ring-cyan-600 border border-gray-300 dark:border-gray-700 hover:ring-2 hover:ring-cyan-500 transition-all duration-300 shadow-sm"
+              className="w-full pl-10 pr-4 py-3 rounded-lg bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-200 placeholder-gray-500 dark:placeholder-cyan-400/70 focus:outline-none focus:ring-2 focus:ring-cyan-600 border border-gray-300  dark:border-gray-700 hover:ring-2 hover:ring-cyan-500 transition-all duration-300 shadow-sm"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               onFocus={() => setIsFocused({ ...isFocused, email: true })}
@@ -215,19 +215,6 @@ const Login = () => {
             </motion.button>
           </motion.div>
 
-          {/* <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.6 }}
-            className="text-center pt-2"
-          >
-            <a 
-              href="#" 
-              className="text-sm text-cyan-600 dark:text-cyan-400 hover:text-cyan-700 dark:hover:text-cyan-300 transition-colors duration-200 inline-flex items-center"
-            >
-              Forgot password?
-            </a>
-          </motion.div> */}
         </form>
       </motion.div>
     </div>

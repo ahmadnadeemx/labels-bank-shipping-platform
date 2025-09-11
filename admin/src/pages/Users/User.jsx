@@ -17,6 +17,7 @@ import {
 } from "react-icons/fi";
 import { motion, AnimatePresence } from "framer-motion";
 import { useDeleteModal } from "../../../context/DeleteModalcontext";
+import { FaEdit, FaTrash } from "react-icons/fa";
 
 const User = () => {
   const { id } = useParams();
@@ -53,10 +54,7 @@ const User = () => {
         await handleDeleteUser(id);
         navigate("/users");
       },
-      () => {
-        // optional cancel callback
-        console.log("User deletion cancelled");
-      }
+      () => {}
     );
   };
 
@@ -160,6 +158,36 @@ const User = () => {
     },
   };
 
+  // Button Variants
+  const btnVariants = {
+    hidden: { opacity: 0, y: 20, scale: 0.9 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: {
+        type: "spring",
+        stiffness: 120,
+        damping: 10,
+        duration: 0.4,
+      },
+    },
+    hover: {
+      scale: 1.08,
+      y: -2,
+      transition: {
+        type: "spring",
+        stiffness: 200,
+        damping: 8,
+      },
+    },
+    tap: {
+      scale: 0.95,
+      y: 1,
+      transition: { duration: 0.15 },
+    },
+  };
+
   if (!user) {
     return (
       <div className="flex justify-center items-center h-[80vh]">
@@ -173,7 +201,7 @@ const User = () => {
   }
 
   return (
-    <div className="p-6">
+    <div className="p-2 md:p-6">
       <AnimatePresence mode="wait">
         <motion.div
           key={user._id}
@@ -182,18 +210,19 @@ const User = () => {
           exit={{ opacity: 0, y: -20 }}
           transition={{ duration: 0.5 }}
         >
-          <div className="bg-white dark:bg-gray-900 rounded-xl shadow-md p-6 border border-gray-200 dark:border-cyan-500/20">
+          <div className="bg-white dark:bg-gray-900 rounded-xl shadow-md p-2 md:p-6 border border-gray-200 dark:border-cyan-500/20">
             {/* Header with back button */}
             <motion.div
-              className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4"
+              className="flex flex-row md:flex-row justify-between md:items-center items-start  mt-2 md:mt-0 gap-3 md:gap-6"
               variants={containerVariants}
               initial="hidden"
               animate="visible"
             >
+              {/* Back button (hidden on mobile) */}
               <motion.button
                 variants={itemVariants}
                 onClick={() => navigate("/users")}
-                className="flex items-center text-cyan-600 dark:text-cyan-400 hover:text-cyan-800 dark:hover:text-cyan-300 transition-colors"
+                className="hidden sm:flex items-center text-cyan-600 dark:text-cyan-400 hover:text-cyan-800 dark:hover:text-cyan-300 transition-colors order-1 md:order-none whitespace-nowrap"
                 whileHover={{ x: -5 }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -201,38 +230,45 @@ const User = () => {
                 Back to Users
               </motion.button>
 
+              {/* Title */}
               <motion.h1
                 variants={itemVariants}
-                className="text-2xl font-bold text-cyan-700 dark:text-cyan-400"
+                className="text-lg sm:text-2xl md:text-3xl font-bold text-cyan-700 dark:text-cyan-400 text-center w-full order-0 md:order-none"
               >
                 User Profile
               </motion.h1>
 
-              <motion.div variants={itemVariants} className="flex gap-3">
+              {/* Action buttons */}
+              <motion.div
+                variants={containerVariants}
+                initial="hidden"
+                animate="visible"
+                className="flex flex-row gap-2 sm:gap-3 w-full sm:w-auto justify-center order-2 md:order-none"
+              >
+                {/* Edit button */}
                 <motion.button
-                  variants={itemVariants}
-                  whileHover={{
-                    scale: 1.05,
-                    boxShadow: "0 5px 15px rgba(6, 182, 212, 0.3)",
-                  }}
-                  whileTap={{ scale: 0.95 }}
+                  variants={btnVariants}
+                  initial="hidden"
+                  animate="visible"
+                  whileHover="hover"
+                  whileTap="tap"
                   onClick={() => navigate(`/users/edit/${user._id}`)}
-                  className="flex items-center gap-2 px-4 py-2 bg-cyan-600 hover:bg-cyan-700 dark:bg-gradient-to-r dark:from-cyan-600 dark:to-blue-600 text-white rounded-lg shadow hover:shadow-md transition-all"
+                  className="blue_btn flex items-center justify-center"
                 >
-                  <FiEdit2 />
-                  Edit
+                  <FiEdit2 className="w-4 h-4 block lg:hidden text-lg" />
+                  <span className="hidden lg:inline">Edit</span>
                 </motion.button>
 
+                {/* Delete button */}
                 <motion.button
-                  variants={itemVariants}
-                  whileHover={{
-                    scale: 1.05,
-                    boxShadow: "0 5px 15px rgba(220, 38, 38, 0.3)",
-                  }}
-                  whileTap={{ scale: 0.95 }}
+                  variants={btnVariants}
+                  initial="hidden"
+                  animate="visible"
+                  whileHover="hover"
+                  whileTap="tap"
                   onClick={handleDelete}
                   disabled={deleting}
-                  className="flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg shadow hover:shadow-md transition-all disabled:opacity-50"
+                  className="red_btn flex items-center justify-center"
                 >
                   {deleting ? (
                     <motion.div
@@ -242,12 +278,14 @@ const User = () => {
                         repeat: Infinity,
                         ease: "linear",
                       }}
-                      className="rounded-full h-5 w-5 border-t-2 border-b-2 border-white"
-                    ></motion.div>
+                      className="rounded-full h-4 w-4 border-t-2 border-b-2 border-white"
+                    />
                   ) : (
-                    <FiTrash2 />
+                    <>
+                      <FiTrash2 className="block lg:hidden text-lg" />
+                      <span className="hidden lg:inline">Delete</span>
+                    </>
                   )}
-                  Delete
                 </motion.button>
               </motion.div>
             </motion.div>
@@ -263,21 +301,30 @@ const User = () => {
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
               {/* Left Column - Avatar and Basic Info */}
               <motion.div
-                className="md:col-span-1 bg-gray-50 dark:bg-gray-800 p-6 rounded-lg"
+                className="md:col-span-1 bg-gray-50 dark:bg-gray-800 p-3 md:p-6 rounded-lg"
                 initial={{ opacity: 0, x: -50 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.5, delay: 0.2 }}
               >
                 <div className="flex flex-col items-center">
                   <motion.div
-                    className="relative group"
+                    className="relative group mb-2"
                     variants={avatarVariants}
                     initial="hidden"
                     animate={imageLoaded ? "visible" : "hidden"}
                   >
                     <motion.div
-                      className="w-32 h-32 rounded-full bg-cyan-100 dark:bg-cyan-900/50 flex items-center justify-center border-2 border-cyan-300 dark:border-cyan-700 mb-4 transition-all duration-300 group-hover:border-cyan-500 dark:group-hover:border-cyan-400"
+                      className="w-20 h-20 lg:w-32 lg:h-32 rounded-full bg-cyan-100 dark:bg-cyan-900/50 flex items-center justify-center border-2 border-cyan-300 dark:border-cyan-700 lg:mb-4 transition-all duration-300"
                       whileHover={{ scale: 1.05, rotate: 2 }}
+                      animate={{
+                        borderColor: ["#22d3ee", "#06b6d4", "#22d3ee"], // cyan-300 → cyan-500 → cyan-300
+                      }}
+                      transition={{
+                        duration: 2,
+                        repeat: Infinity,
+                        repeatType: "loop",
+                        ease: "easeInOut",
+                      }}
                     >
                       <motion.span
                         className="text-4xl text-cyan-600 dark:text-cyan-400 font-medium"
@@ -291,13 +338,13 @@ const User = () => {
 
                     {user.isVerified && (
                       <motion.div
-                        className="absolute -bottom-2 -right-2 bg-green-500 rounded-full p-1.5 shadow-md"
+                        className="absolute -bottom-0 -right-0  lg:-right-1 lg:bottom-3 bg-green-500 rounded-full p-1.5 shadow-md"
                         variants={badgeVariants}
                         initial="hidden"
                         animate="visible"
                         whileHover={{ scale: 1.2, rotate: 10 }}
                       >
-                        <FiCheckCircle className="h-5 w-5 text-white" />
+                        <FiCheckCircle className="h-3 w-3 lg:h-5 lg:w-5 text-white" />
                       </motion.div>
                     )}
                   </motion.div>
@@ -394,7 +441,7 @@ const User = () => {
 
               {/* Right Column - Detailed Info */}
               <motion.div
-                className="md:col-span-3 bg-gray-50 dark:bg-gray-800 p-6 rounded-lg"
+                className="md:col-span-3 bg-gray-50 dark:bg-gray-800 p-3 md:p-6 rounded-lg"
                 initial={{ opacity: 0, x: 50 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.5, delay: 0.4 }}

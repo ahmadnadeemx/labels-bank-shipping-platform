@@ -1,3 +1,5 @@
+
+
 /* Apply to all scrollable elements */
 * {
   scrollbar-width: thin;
@@ -174,4 +176,21 @@
 
 .modal-container {
   @apply bg-gradient-to-br from-white to-gray-50 dark:from-gray-900 dark:to-gray-800 p-6 rounded-lg shadow-lg w-full max-w-lg my-auto mx-auto overflow-y-auto max-h-[90vh];
+}
+
+
+
+
+
+/* Remove autofill white/yellow bg in Chrome/Safari */
+input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0px 1000px transparent inset !important;
+  -webkit-text-fill-color: #111827 !important; /* Tailwind gray-900 */
+  transition: background-color 5000s ease-in-out 0s; /* prevent flash */
+}
+
+/* Dark mode autofill fix */
+.dark input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0px 1000px #1f2937 inset !important; /* gray-800 */
+  -webkit-text-fill-color: #e5e7eb !important; /* gray-200 */
 }

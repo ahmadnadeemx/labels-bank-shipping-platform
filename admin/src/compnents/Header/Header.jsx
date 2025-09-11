@@ -1,6 +1,5 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Link } from "react-router";
 
 const Header = ({ text, img }) => {
   const hasImage = Boolean(img);
@@ -19,10 +18,7 @@ const Header = ({ text, img }) => {
 
   // Animation variants for text
   const textVariants = {
-    hidden: {
-      opacity: 0,
-      y: -20,
-    },
+    hidden: { opacity: 0, y: -20 },
     visible: {
       opacity: 1,
       y: 0,
@@ -61,45 +57,38 @@ const Header = ({ text, img }) => {
   };
 
   return (
-    <div>
-      <motion.header
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ type: "spring", damping: 15, stiffness: 100 }}
-        className="shadow-md bg-white dark:bg-gray-800 border-b border-gray-300 dark:border-gray-700 min-h-[60px]"
+    <motion.header
+      initial={{ y: -100 }}
+      animate={{ y: 0 }}
+      transition={{ type: "spring", damping: 15, stiffness: 100 }}
+      className="shadow-md bg-white dark:bg-gray-800 border-b border-gray-300 dark:border-gray-700"
+    >
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className={`w-full max-w-7xl mx-auto px-3 sm:px-4 md:px-6 py-3 flex flex-row justify-between items-center`}
       >
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className={`w-full max-w-7xl mx-auto h-full px-4 py-3 flex flex-wrap ${
-            hasImage
-              ? "justify-between items-center"
-              : "justify-center items-center"
-          }`}
+        <motion.h1
+          variants={textVariants}
+          className="text-lg sm:text-2xl md:text-3xl lg:text-4xl font-bold text-gray-800 dark:text-white text-left"
         >
-          <motion.h1
-            variants={textVariants}
-            className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-gray-800 dark:text-white text-center w-full sm:w-auto"
-          >
-            {text}
-          </motion.h1>
-          {hasImage && (
-            <Link to="https://labelsbank.vercel.app/" target="_main">
-              <motion.img
-                variants={imageVariants}
-                initial="hidden"
-                animate="visible"
-                whileHover="hover"
-                src={img}
-                alt="Header"
-                className="w-14 sm:w-16 h-auto object-contain mt-2 sm:mt-0 border-2 dark:border-none border-blue-700 "
-              />
-            </Link>
-          )}
-        </motion.div>
-      </motion.header>
-    </div>
+          {text}
+        </motion.h1>
+
+        {hasImage && (
+          <motion.img
+            variants={imageVariants}
+            initial="hidden"
+            animate="visible"
+            whileHover="hover"
+            src={img}
+            alt="Header"
+            className="w-10 sm:w-14 md:w-16 lg:w-16 h-auto object-contain border-2 dark:border-none border-blue-700"
+          />
+        )}
+      </motion.div>
+    </motion.header>
   );
 };
 
