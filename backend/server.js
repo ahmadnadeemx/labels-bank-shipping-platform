@@ -12,8 +12,30 @@ const { parseToken } = require("./middlewares/authMiddleware");
 // Connect to database
 connectDB(process.env.MONGO_URI);
 
-const app = express();
+const allowedOrigins = [
+  "https://labelsbank.vercel.app",
+  "https://admin-labelsbank.vercel.app",
+  "http://localhost:3000",
+  "http://localhost:5173",
+];
 
+app.use(
+  cors({
+    origin: function (origin, callback) {
+      // Allow requests with no origin (like mobile apps or curl)
+      if (!origin) return callback(null, true);
+
+      if (allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
+    credentials: true,
+  })
+);
+
+app.options("*", cors());
 // Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
