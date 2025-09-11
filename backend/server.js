@@ -12,6 +12,9 @@ const { parseToken } = require("./middlewares/authMiddleware");
 // Connect to database
 connectDB(process.env.MONGO_URI);
 
+const app = express(); 
+
+// Allowed origins
 const allowedOrigins = [
   "https://labelsbank.vercel.app",
   "https://admin-labelsbank.vercel.app",
@@ -19,12 +22,11 @@ const allowedOrigins = [
   "http://localhost:5173",
 ];
 
+// ✅ CORS config
 app.use(
   cors({
     origin: function (origin, callback) {
-      // Allow requests with no origin (like mobile apps or curl)
-      if (!origin) return callback(null, true);
-
+      if (!origin) return callback(null, true); 
       if (allowedOrigins.includes(origin)) {
         callback(null, true);
       } else {
@@ -35,12 +37,13 @@ app.use(
   })
 );
 
+// ✅ Handle preflight requests
 app.options("*", cors());
+
 // Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
-app.use(cors());
 
 // Routes
 app.get("/", (req, res) => {
@@ -58,6 +61,5 @@ app.use((err, req, res, next) => {
   res.status(500).json({ success: false, message: "Server Error" });
 });
 
-// app.listen()
-// ✅ Export the app for Vercel
+// ✅ Export for Vercel
 module.exports = app;
