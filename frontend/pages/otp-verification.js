@@ -101,8 +101,9 @@ const OTPVerification = () => {
             Verify Your Email
           </h1>
           <p className="text-gray-600">
-            We've sent a 6-digit code to your email
+            We&apos;ve sent a 6-digit code to your email
           </p>
+
           <p className="text-sm text-gray-500 mt-1">
             Please check your inbox and enter it below
           </p>
@@ -180,7 +181,7 @@ const OTPVerification = () => {
         {/* Resend OTP */}
         <div className="text-center mt-4">
           <p className="text-sm text-gray-500">
-            Didn't receive the code?{" "}
+            Didn&apos;t receive the code?{" "}
             <button
               onClick={handleResendOTP}
               disabled={isResending || resendTimeout > 0}

@@ -30,7 +30,7 @@ const Dashboard = () => {
           Welcome, {userData?.name}!
         </h1>
         <p className="text-gray-600">
-          Here's an overview of your account and activities.
+          Here&apos;s an overview of your account and activities.
         </p>
       </div>
 
@@ -42,10 +42,7 @@ const Dashboard = () => {
           <p className="text-gray-600 mb-4">
             Update personal details, password, and profile settings.
           </p>
-          <Link
-            href="/profile"
-            className="blue_btn min-w-[120px]"
-          >
+          <Link href="/profile" className="blue_btn min-w-[120px]">
             Manage Profile
           </Link>
         </div>
@@ -56,10 +53,7 @@ const Dashboard = () => {
           <p className="text-gray-600 mb-4">
             View all registered users and manage roles (admin only).
           </p>
-          <Link
-            href="/admin/users"
-            className="green_btn min-w-[120px]"
-          >
+          <Link href="/admin/users" className="green_btn min-w-[120px]">
             Manage Users
           </Link>
         </div>
@@ -70,10 +64,7 @@ const Dashboard = () => {
           <p className="text-gray-600 mb-4">
             View your order history and track current activities.
           </p>
-          <Link
-            href="/orders"
-            className="purple_btn min-w-[120px]"
-          >
+          <Link href="/orders" className="purple_btn min-w-[120px]">
             View Orders
           </Link>
         </div>
@@ -84,10 +75,7 @@ const Dashboard = () => {
           <p className="text-gray-600 mb-4">
             Securely log out from your account and protect your data.
           </p>
-          <button
-            onClick={logout}
-            className="red_btn min-w-[120px]"
-          >
+          <button onClick={logout} className="red_btn min-w-[120px]">
             Logout
           </button>
         </div>

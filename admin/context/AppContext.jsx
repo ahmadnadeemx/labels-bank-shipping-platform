@@ -2,7 +2,7 @@ import React, { createContext, useContext, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 // Create context
-const AppContext = createContext();
+const AppContext = createContext(undefined);
 
 // Provider component
 export const AppProvider = ({ children }) => {
@@ -16,8 +16,18 @@ export const AppProvider = ({ children }) => {
     });
   }, [location.pathname]);
 
-  return <AppContext.Provider value={{}}>{children}</AppContext.Provider>;
+  return (
+    <AppContext.Provider value={{}}>
+      {children}
+    </AppContext.Provider>
+  );
 };
 
-// Custom hook for using context
-export const useAppContext = () => useContext(AppContext);
+// Custom hook for using context safely
+export const useAppContext = () => {
+  const context = useContext(AppContext);
+  if (context === undefined) {
+    throw new Error("useAppContext must be used within an AppProvider");
+  }
+  return context;
+};
