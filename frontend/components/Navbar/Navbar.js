@@ -16,7 +16,7 @@ const Navbar = () => {
   const router = useRouter();
   const [activeLink, setActiveLink] = useState("");
   const [isScrolling, setIsScrolling] = useState(false);
-  const { isLogin, userData, logout } = useAuth();
+  const { isLogin, userData, logout, showNavigationButtons } = useAuth();
   const navbarRef = useRef(null);
 
   const navLinks = [
@@ -24,7 +24,7 @@ const Navbar = () => {
     { name: "About", href: "/#about", isSection: true },
     { name: "Recharge", href: "/#recharge", isSection: true },
     { name: "Contact", href: "/#contact", isSection: true },
-    ...(isLogin
+    ...(isLogin || !showNavigationButtons
       ? []
       : [
           { name: "Login", href: "/login", isSection: false },
@@ -136,7 +136,7 @@ const Navbar = () => {
     if (isMenuOpen) {
       document.addEventListener("mousedown", handleClickOutside);
     }
-    
+
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
@@ -158,7 +158,10 @@ const Navbar = () => {
   };
 
   return (
-    <header className="border-b border-gray-200 bg-white sticky top-0 z-50" ref={navbarRef}>
+    <header
+      className="border-b border-gray-200 bg-white sticky top-0 z-50"
+      ref={navbarRef}
+    >
       <div className="flex items-center justify-between px-4 py-3 md:px-8 lg:px-16 xl:px-20 md:py-4">
         <motion.div
           initial={{ opacity: 0, x: -20 }}
@@ -166,10 +169,7 @@ const Navbar = () => {
           transition={{ duration: 0.5 }}
           className="flex items-center"
         >
-          <div
-            className="cursor-pointer"
-            onClick={() => handlePageClick("/")}
-          >
+          <div className="cursor-pointer" onClick={() => handlePageClick("/")}>
             <Image
               alt="Labels Bank logo with black text on white background"
               className="w-10 h-10 md:w-12 md:h-12"
@@ -243,58 +243,61 @@ const Navbar = () => {
               )}
             </div>
           ))}
-          
+
           {/* User Profile Dropdown for Desktop */}
-          {isLogin && (
-            <ProfileDropdown
-              isLogin={isLogin}
-              userData={userData}
-              handleLogoutClick={handleLogoutClick}
-            />
-          )}
+          {isLogin &&
+            showNavigationButtons && ( // Add showNavigationButtons condition
+              <ProfileDropdown
+                isLogin={isLogin}
+                userData={userData}
+                handleLogoutClick={handleLogoutClick}
+              />
+            )}
         </nav>
 
         <div className="flex items-center gap-3 md:hidden">
-          {/* Profile Dropdown (Mobile) */}
-          {isLogin && (
-            <ProfileDropdown
-              isLogin={isLogin}
-              userData={userData}
-              handleLogoutClick={handleLogoutClick}
-              isMobile={true}
-            />
-          )}
+          {isLogin &&
+            showNavigationButtons && ( // Add showNavigationButtons condition
+              <ProfileDropdown
+                isLogin={isLogin}
+                userData={userData}
+                handleLogoutClick={handleLogoutClick}
+                isMobile={true}
+              />
+            )}
 
           {/* Mobile Menu Button */}
-          <motion.button
-            whileTap={{ scale: 0.9 }}
-            aria-label="Toggle menu"
-            className="md:hidden text-black focus:outline-none p-2"
-            onClick={toggleMenu}
-          >
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+          {showNavigationButtons && ( // Only show menu button when navigation is ready
+            <motion.button
+              whileTap={{ scale: 0.9 }}
+              aria-label="Toggle menu"
+              className="md:hidden text-black focus:outline-none p-2"
+              onClick={toggleMenu}
             >
-              {isMenuOpen ? (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              ) : (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              )}
-            </svg>
-          </motion.button>
+              <svg
+                className="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                {isMenuOpen ? (
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M6 18L18 6M6 6l12 12"
+                  />
+                ) : (
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M4 6h16M4 12h16M4 18h16"
+                  />
+                )}
+              </svg>
+            </motion.button>
+          )}
         </div>
       </div>
 
@@ -379,7 +382,7 @@ const Navbar = () => {
                   )}
                 </motion.div>
               ))}
-              
+
               {isLogin && (
                 <motion.div
                   initial={{ x: -20, opacity: 0 }}
@@ -427,7 +430,7 @@ const ProfileDropdown = ({
         setIsHovered(false);
       }
     };
-    
+
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
@@ -481,7 +484,7 @@ const ProfileDropdown = ({
                   {userData?.email || ""}
                 </p>
               </div>
-              
+
               <button
                 onClick={() => {
                   handleDashboardNavigation();
@@ -493,7 +496,7 @@ const ProfileDropdown = ({
                 <MdDashboard className="hover:text-blue-600" />
                 <span>Dashboard</span>
               </button>
-              
+
               <button
                 onClick={() => {
                   handleProfileNavigation();
@@ -505,7 +508,7 @@ const ProfileDropdown = ({
                 <FaUserCircle className="hover:text-blue-600" />
                 <span>My Profile</span>
               </button>
-              
+
               <button
                 onClick={() => {
                   handleLogoutClick();
