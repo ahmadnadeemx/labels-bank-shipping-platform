@@ -5,17 +5,17 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
-import { useAuth } from "../context/AuthContext"; // ✅ auth context
-import { useRouter } from "next/router"; // ✅ navigation
-import toast from "react-hot-toast"; // ✅ notifications
+import { useAuth } from "../context/AuthContext"; 
+import { useRouter } from "next/router"; 
+import toast from "react-hot-toast"; 
 
 const LoginPage = () => {
   const MotionLink = motion(Link);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("contact.dev.ahmad@gmail.com");
+  const [password, setPassword] = useState("ahmad12345");
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-
+ 
   const { login, isLogin } = useAuth();
   const router = useRouter();
 
