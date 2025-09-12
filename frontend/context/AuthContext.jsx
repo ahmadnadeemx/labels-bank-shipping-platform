@@ -46,20 +46,17 @@ export const AuthProvider = ({ children }) => {
     }
   }, [authToken]);
 
-  console.log("initialRoute : ", initialRoute);
-
   const handleRedirect = () => {
-    if (
-      initialRoute !== "/login" &&
-      initialRoute !== "/signup" &&
-      initialRoute !== "/otp-verification"
-    ) {
-      router.push(initialRoute);
-      console.log("1111111111111")
-    } else {
-      console.log("2222222222")
-      router.push("/");
-    }
+    router.push("/dashboard");
+    // if (
+    //   initialRoute !== "/login" &&
+    //   initialRoute !== "/signup" &&
+    //   initialRoute !== "/otp-verification"
+    // ) {
+    //   router.push(initialRoute);
+    // } else {
+    //   router.push("/");
+    // }
   };
 
   useEffect(() => {
