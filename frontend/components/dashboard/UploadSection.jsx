@@ -91,20 +91,20 @@ export default function UploadSection({ onUploadSuccess, uploadStatus }) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.1 }}
-      className="bg-white rounded-2xl shadow-sm border border-gray-200/70 p-6 backdrop-blur-sm bg-white/80"
+      className="bg-white rounded-2xl shadow-lg border border-slate-100 p-6"
     >
       <div className="flex items-center gap-3 mb-6">
-        <div className="p-2 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-lg shadow-sm">
+        <div className="p-2 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-lg">
           <Upload className="text-white" size={20} />
         </div>
-        <h2 className="text-xl font-semibold text-gray-800">Upload Your CSV</h2>
+        <h2 className="text-xl font-semibold text-slate-800">Upload Your CSV</h2>
       </div>
 
       <div 
         className={`border-2 border-dashed rounded-2xl p-8 text-center cursor-pointer transition-all duration-300 ${
           isDragging 
-            ? "border-indigo-400 bg-indigo-50/50 shadow-inner" 
-            : "border-gray-300 hover:border-indigo-300 hover:bg-gray-50/50"
+            ? "border-indigo-400 bg-indigo-50 scale-[1.01] shadow-md" 
+            : "border-slate-200 hover:border-indigo-300 hover:bg-slate-50"
         }`}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
@@ -112,18 +112,14 @@ export default function UploadSection({ onUploadSuccess, uploadStatus }) {
         onClick={() => document.getElementById('file-input').click()}
       >
         <div className="max-w-md mx-auto">
-          <motion.div 
-            animate={isDragging ? { y: [0, -5, 0] } : {}}
-            transition={{ duration: 0.5, repeat: isDragging ? Infinity : 0 }}
-            className="p-3 bg-gradient-to-r from-indigo-100 to-purple-100 rounded-full inline-flex mb-4"
-          >
-            <FileText className="text-indigo-600" size={28} />
-          </motion.div>
-          <h3 className="text-lg font-medium text-gray-800 mb-2">
+          <div className="p-3 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full inline-flex mb-4">
+            <FileText className="text-white" size={28} />
+          </div>
+          <h3 className="text-lg font-medium text-slate-800 mb-2">
             {isDragging ? "Drop your file here" : "Drag & drop your CSV file"}
           </h3>
-          <p className="text-gray-500 mb-4">Or click to browse your files</p>
-          <p className="text-sm text-gray-400">
+          <p className="text-slate-500 mb-4">Or click to browse your files</p>
+          <p className="text-sm text-slate-400">
             Supported format: CSV with required columns
           </p>
         </div>
@@ -137,18 +133,18 @@ export default function UploadSection({ onUploadSuccess, uploadStatus }) {
         />
       </div>
 
-      <div className="mt-6 flex items-center text-sm text-gray-500 bg-gray-50/50 p-3 rounded-lg">
+      <div className="mt-6 flex items-center text-sm text-slate-500">
         <span>Make sure your CSV includes all required columns: {TEMPLATE_HEADERS.join(", ")}</span>
       </div>
 
       <div className="mt-8">
         <motion.button
           whileHover={{ 
-            boxShadow: "0 4px 14px rgba(99, 102, 241, 0.2)",
+            boxShadow: "0 4px 12px rgba(99, 102, 241, 0.2)",
             transition: { duration: 0.2 }
           }}
           onClick={downloadTemplate}
-          className="w-full py-3.5 bg-white border border-indigo-200 text-indigo-700 rounded-xl font-medium flex items-center justify-center gap-2 hover:bg-indigo-50/50 transition-colors shadow-sm"
+          className="w-full py-3 bg-white border border-indigo-500 text-indigo-600 rounded-lg font-medium flex items-center justify-center gap-2 hover:bg-indigo-50 transition-colors cursor-pointer"
         >
           <Download size={18} />
           Download Template
