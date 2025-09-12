@@ -3,9 +3,8 @@
 import React from 'react';
 import Image from 'next/image';
 import { Inter } from 'next/font/google';
-import { motion } from 'framer-motion';
-
 const inter = Inter({ subsets: ['latin'] });
+import { motion } from 'framer-motion';
 
 // Animation variants
 const containerVariants = {
