@@ -21,10 +21,15 @@ export default function Dashboard() {
   const startProcessing = () => {
     setUploadStatus("processing");
     setShowSuccessModal(false);
+    
+    // Simulate processing completion after 1 hour
+    setTimeout(() => {
+      setUploadStatus("ready");
+    }, 10000); // 10 seconds for demo purposes
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100/70">
       
       <main className="container mx-auto px-4 py-8 max-w-6xl">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
