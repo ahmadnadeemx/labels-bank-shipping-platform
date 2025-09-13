@@ -9,7 +9,7 @@ const MsgContact = ({ isContactPage = false }) => {
   const [isSending, setIsSending] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
   const inputRef = useRef(null);
-  const phoneNumber = "923054474602";
+  const phoneNumber = "923039770434";
   const controls = useAnimation();
   const [ref, inView] = useInView({
     threshold: 0.1,
