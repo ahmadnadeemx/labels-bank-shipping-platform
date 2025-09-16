@@ -7,7 +7,15 @@ const connectDB = require("./config/db");
 
 const adminRoutes = require("./routes/adminRoutes");
 const userRoutes = require("./routes/userRoutes");
-const { parseToken } = require("./middlewares/authMiddleware");
+const orderRoutes = require("./routes/orderRoutes");
+const paymentRoutes = require("./routes/paymentRoutes");
+const fileRoutes = require("./routes/fileRoutes");
+const {
+  parseToken,
+  protect, // login required
+  admin,   // only admin can access
+  user,    // only user can access
+} = require("./middlewares/authMiddleware");
 
 // Connect to database
 connectDB(process.env.MONGO_URI);
@@ -39,8 +47,8 @@ app.use(
 app.options("/*", cors());
 
 // Middleware
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: '50mb' }));
+app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 app.use(cookieParser());
 
 // Routes
@@ -48,10 +56,13 @@ app.get("/", (req, res) => {
   res.json({ status: "Server is Running Perfectly." });
 });
 
-app.use(parseToken);
+app.use(parseToken); // add user in req.user
 
 app.use("/api/auth/admin", adminRoutes);
 app.use("/api/users", userRoutes);
+app.use("/api/orders", orderRoutes);
+app.use("/api/payments", paymentRoutes);
+app.use("/api/files", fileRoutes);
 
 // Error handling middleware
 app.use((err, req, res, next) => {

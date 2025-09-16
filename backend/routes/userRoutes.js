@@ -9,7 +9,7 @@ const {
   handleGetAllUsers,
   handleDeleteUser,
   updateUser,
-} = require("../controllers/user/userController");
+} = require("../controllers/userController/userController");
 const { admin } = require("../middlewares/authMiddleware");
 
 const router = express.Router();
@@ -55,7 +55,7 @@ module.exports = router;
 //   changePassword,
 //   updateAllowedLeaves,
 //   updateEmployeeData,
-// } = require("../controllers/user/userController");
+// } = require("../controllers/userController/userController");
 // const { protect, admin } = require("../middleware/authMiddleware");
 
 // const router = express.Router();

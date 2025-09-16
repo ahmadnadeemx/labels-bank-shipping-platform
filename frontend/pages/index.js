@@ -1,5 +1,4 @@
 import Head from "next/head";
-import Navbar from "@/components/Navbar/Navbar";
 import Hero from "@/components/HomeComponents/Hero/Hero";
 import FeaturesSection from "@/components/HomeComponents/FeaturesSection/FeaturesSection";
 import WhyChooseUs from "@/components/AboutComponents/WhyChooseUs/WhyChooseUs";

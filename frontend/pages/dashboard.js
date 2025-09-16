@@ -1,5 +1,4 @@
 "use client";
-
 import { useState } from "react";
 import UploadSection from "@/components/dashboard/UploadSection";
 import StatusPanel from "@/components/dashboard/StatusPanel";
@@ -21,7 +20,7 @@ export default function Dashboard() {
   const startProcessing = () => {
     setUploadStatus("processing");
     setShowSuccessModal(false);
-  };
+  };  
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-blue-50 to-cyan-50">
@@ -39,13 +38,12 @@ export default function Dashboard() {
               onStartProcessing={startProcessing}
             />
           </div>
-
           <div className="space-y-8">
             <InfoCards />
           </div>
         </div>
       </main>
-      <MsgContact />
+      <MsgContact />  
       <SuccessModal
         isOpen={showSuccessModal}
         onClose={() => setShowSuccessModal(false)}
@@ -54,3 +52,12 @@ export default function Dashboard() {
     </div>
   );
 }
+
+
+
+
+
+
+
+
+

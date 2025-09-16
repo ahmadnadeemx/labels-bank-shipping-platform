@@ -5,7 +5,7 @@ import { Toaster } from "react-hot-toast";
 import Head from "next/head";
 import Footer from "@/components/Footer/Footer";
 import LogoutConfirmationModal from "@/components/LogoutConfirmationModal";
-
+  
 export default function App({ Component, pageProps }) {
   return (
     <>
