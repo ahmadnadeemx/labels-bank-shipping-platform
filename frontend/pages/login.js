@@ -21,7 +21,7 @@ const LoginPage = () => {
 
   // Redirect if already logged in
   if (isLogin) {
-    router.push("/");
+    router.push("/dashboard");
   }
 
   // Toggle password visibility

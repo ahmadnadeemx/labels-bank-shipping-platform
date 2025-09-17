@@ -125,7 +125,8 @@ export const AuthProvider = ({ children }) => {
       userData.isVerified &&
       router.pathname === "/otp-verification"
     )
-      router.push("/");
+      // router.push("/");
+      router.push("/dashboard");
   }, [isLogin, userData, router]);
 
   const login = async (email, password) => {

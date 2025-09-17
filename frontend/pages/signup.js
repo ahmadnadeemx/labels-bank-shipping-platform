@@ -41,7 +41,7 @@ const Signup = () => {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   if (isLogin) {
-    router.push("/");
+    router.push("/dashboard");
   }
 
   const handleChange = (e) => {

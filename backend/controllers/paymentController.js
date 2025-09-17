@@ -3,6 +3,7 @@ const Payment = require('../models/Payment');
 const { sendSuccessResponse, sendErrorResponse } = require('../utils/responseUtils');
 const { createPaymentIntent, confirmPaymentIntent } = require('../services/stripeService');
 const { sendNewOrderEmailToAdmin } = require('../services/emailService');
+const User = require('../models/User');
 
 // Create payment intent
 const createPayment = async (req, res) => {
@@ -86,6 +87,7 @@ const confirmPayment = async (req, res) => {
       sendErrorResponse(res, 'Payment failed', 400);
     }
   } catch (error) {
+    console.log("error : ", error)
     sendErrorResponse(res, 'Failed to confirm payment', 500, error);
   }
 };

@@ -37,7 +37,7 @@ const OTPVerification = () => {
     try {
       await verifyOTP(otpCode);
       toast.success("OTP verified successfully!");
-      router.push("/");
+      router.push("/dashboard");
     } catch (error) {
       // toast.error(error?.message || "Invalid OTP. Please try again.");
     } finally {

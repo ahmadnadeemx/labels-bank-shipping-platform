@@ -14,6 +14,7 @@ const storage = new CloudinaryStorage({
   cloudinary: cloudinary,
   params: {
     folder: 'labelsbank',
+    resource_type: 'auto', // This allows all file types including CSV
     format: async (req, file) => {
       // Get file extension
       const ext = file.originalname.split('.').pop();
@@ -26,10 +27,20 @@ const storage = new CloudinaryStorage({
   },
 });
 
-// File filter
+// File filter - only allow specific file types
 const fileFilter = (req, file, cb) => {
-  // Accept all file types for this service
-  cb(null, true);
+  const allowedTypes = [
+    'text/csv',
+    'application/pdf',
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    'application/zip'
+  ];
+  
+  if (allowedTypes.includes(file.mimetype)) {
+    cb(null, true);
+  } else {
+    cb(new Error('Invalid file type. Only CSV, PDF, DOCX, and ZIP files are allowed.'), false);
+  }
 };
 
 // Configure multer
@@ -41,13 +52,21 @@ const upload = multer({
   },
 });
 
-// Upload file to Cloudinary
-const uploadFile = async (file) => {
+// Upload file to Cloudinary (alternative method if needed)
+const uploadFileDirect = async (fileBuffer, fileName) => {
   try {
-    const result = await cloudinary.uploader.upload(file.path, {
-      folder: 'labelsbank',
-      resource_type: 'auto',
-    });
+    const result = await cloudinary.uploader.upload_stream(
+      {
+        folder: 'labelsbank',
+        resource_type: 'auto',
+        public_id: `file_${Date.now()}_${Math.random().toString(36).substring(7)}`
+      },
+      (error, result) => {
+        if (error) throw error;
+        return result;
+      }
+    ).end(fileBuffer);
+    
     return result;
   } catch (error) {
     throw new Error(`File upload failed: ${error.message}`);
@@ -66,7 +85,7 @@ const deleteFile = async (publicId) => {
 
 module.exports = {
   upload,
-  uploadFile,
+  uploadFileDirect,
   deleteFile,
   cloudinary,
 };

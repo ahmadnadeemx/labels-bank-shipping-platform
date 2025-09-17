@@ -1,5 +1,4 @@
 const { sendSuccessResponse, sendErrorResponse } = require('../utils/responseUtils');
-const { upload } = require('../services/fileService');
 
 // Upload file
 const uploadFile = async (req, res) => {
@@ -8,14 +7,18 @@ const uploadFile = async (req, res) => {
       return sendErrorResponse(res, 'No file uploaded', 400);
     }
     
+    // req.file already contains the Cloudinary result
     const fileData = {
       url: req.file.path,
       name: req.file.originalname,
-      type: req.file.mimetype
+      type: req.file.mimetype,
+      // Add additional Cloudinary info if needed
+      public_id: req.file.filename
     };
     
     sendSuccessResponse(res, fileData, 'File uploaded successfully');
   } catch (error) {
+    console.log(error);
     sendErrorResponse(res, 'Failed to upload file', 500, error);
   }
 };
@@ -30,7 +33,8 @@ const uploadMultipleFiles = async (req, res) => {
     const filesData = req.files.map(file => ({
       url: file.path,
       name: file.originalname,
-      type: file.mimetype
+      type: file.mimetype,
+      public_id: file.filename
     }));
     
     sendSuccessResponse(res, filesData, 'Files uploaded successfully');
