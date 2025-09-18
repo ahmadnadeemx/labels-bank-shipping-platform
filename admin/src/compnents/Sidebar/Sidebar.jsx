@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { IoMenu, IoClose, IoHome, IoSunny, IoMoon } from "react-icons/io5";
 import { PiSignInBold, PiUsersBold } from "react-icons/pi";
-import { FaSignOutAlt, FaSyncAlt, FaUserFriends } from "react-icons/fa";
+import { FaShoppingCart, FaSignOutAlt, FaSyncAlt, FaUserFriends } from "react-icons/fa";
 import { MdLogout } from "react-icons/md";
 import { useAuth } from "../../../context/AuthContext";
 import { useDataReload } from "../../../context/DataReloadContext";
@@ -48,6 +48,13 @@ const Sidebar = () => {
         <FaUserFriends className="w-5 h-5 text-gray-500 dark:text-cyan-400/70" />
       ),
       link: "/users",
+    },
+    {
+      name: "Orders",
+      icon: (
+        <FaShoppingCart className="w-5 h-5 text-gray-500 dark:text-cyan-400/70" />
+      ),
+      link: "/orders",
     },
   ];
 

@@ -3,11 +3,9 @@ const router = express.Router();
 const { uploadFile, uploadMultipleFiles } = require('../controllers/fileController');
 const { upload } = require('../services/fileService');
 const { protect } = require('../middlewares/authMiddleware');
+const { uploadInput } = require('../services/fileService');
 
-// Single file upload
-router.post('/upload', protect, upload.single('file'), uploadFile);
-
-// Multiple files upload
-router.post('/upload-multiple', protect, upload.array('files', 5), uploadMultipleFiles);
+router.post('/upload', protect, uploadInput.single('file'), uploadFile);
+router.post('/upload-multiple', protect, uploadInput.array('files', 5), uploadMultipleFiles);
 
 module.exports = router;

@@ -23,7 +23,8 @@ const PaymentForm = ({ order, onSuccess, onCancel }) => {
 
   // Calculate price based on label count
   const pricePerLabel = 3;
-  const totalAmount = order.totalAmount || (order.labelCount || 1) * pricePerLabel;
+  const totalAmount =
+    order.totalAmount || (order.labelCount || 1) * pricePerLabel;
 
   // Create payment intent when component mounts
   useEffect(() => {
@@ -36,6 +37,8 @@ const PaymentForm = ({ order, onSuccess, onCancel }) => {
 
         if (paymentResponse?.success) {
           setClientSecret(paymentResponse.data.clientSecret);
+          // ✅ Save paymentId into the current order
+          order.paymentId = paymentResponse.data.paymentId;
         } else {
           throw new Error("Failed to create payment intent");
         }
@@ -74,14 +77,13 @@ const PaymentForm = ({ order, onSuccess, onCancel }) => {
       }
 
       if (confirmedIntent.status === "succeeded") {
-        // Confirm payment on our server
-        await confirmPayment(order.paymentId || confirmedIntent.id);
+        // ✅ Always use MongoDB paymentId
+        await confirmPayment(order.paymentId);
         onSuccess();
         toast.success("Payment successful!");
       }
     } catch (error) {
       console.error("Payment error:", error);
-      toast.error(error.message || "Payment failed. Please try again.");
     } finally {
       setProcessing(false);
     }
@@ -93,15 +95,21 @@ const PaymentForm = ({ order, onSuccess, onCancel }) => {
         <div className="flex items-center gap-3 mb-4">
           <FileText className="text-indigo-500" size={20} />
           <div>
-            <h3 className="font-medium text-slate-800">{order.inputFile?.name}</h3>
-            <p className="text-sm text-slate-500">{order.labelCount || "Calculating"} labels</p>
+            <h3 className="font-medium text-slate-800">
+              {order.inputFile?.name}
+            </h3>
+            <p className="text-sm text-slate-500">
+              {order.labelCount || "Calculating"} labels
+            </p>
           </div>
         </div>
 
         <div className="space-y-2 mb-4">
           <div className="flex justify-between items-center">
             <span className="text-slate-600">Label Count:</span>
-            <span className="font-medium">{order.labelCount || "Calculating..."}</span>
+            <span className="font-medium">
+              {order.labelCount || "Calculating..."}
+            </span>
           </div>
           <div className="flex justify-between items-center">
             <span className="text-slate-600">Price per Label:</span>
@@ -178,8 +186,13 @@ const PaymentForm = ({ order, onSuccess, onCancel }) => {
 
       {!clientSecret && (
         <div className="text-center py-4">
-          <Loader2 className="animate-spin text-indigo-500 mx-auto mb-2" size={20} />
-          <p className="text-sm text-slate-500">Initializing payment system...</p>
+          <Loader2
+            className="animate-spin text-indigo-500 mx-auto mb-2"
+            size={20}
+          />
+          <p className="text-sm text-slate-500">
+            Initializing payment system...
+          </p>
         </div>
       )}
     </form>
@@ -187,6 +200,7 @@ const PaymentForm = ({ order, onSuccess, onCancel }) => {
 };
 
 export default function PaymentModal({ order, onSuccess, onCancel }) {
+  console.log("order : ", order);
   return (
     <AnimatePresence>
       <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">

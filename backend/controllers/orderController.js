@@ -168,7 +168,7 @@ const getOrderStats = async (req, res) => {
       completed: completedOrders,
     };
 
-    sendSuccessResponse(res, stats, "Order statistics retrieved successfully");
+    sendSuccessResponse(res, stats, "Order statistics retrieved successfully", 200, false);
   } catch (error) {
     sendErrorResponse(res, "Failed to retrieve order statistics", 500, error);
   }
@@ -187,7 +187,6 @@ const getAllOrders = async (req, res) => {
     const orders = await Order.find(filter)
       .populate("userId", "name email")
       .sort({ createdAt: -1 });
-
     sendSuccessResponse(res, orders, "Orders retrieved successfully");
   } catch (error) {
     sendErrorResponse(res, "Failed to retrieve orders", 500, error);

@@ -6,9 +6,10 @@ import {
 import App from "./App";
 import Home from "./pages/home/Home";
 import Users from "./pages/Users/Users";
+import Orders from "./pages/Orders/Orders"; 
 import Login from "./pages/login/Login";
 import NotFoundPage from "./pages/NotFoundPage/NotFoundPage";
-import UpdateUser from "./pages/Users/UpdateUser"; // Add this import
+import UpdateUser from "./pages/Users/UpdateUser";
 import User from "./pages/Users/User";
 
 const routes = createBrowserRouter(
@@ -17,8 +18,9 @@ const routes = createBrowserRouter(
       <Route index element={<Home />} />
       <Route path="*" element={<NotFoundPage />} />
       <Route path="/users" element={<Users />} />
+      <Route path="/orders" element={<Orders />} />
       <Route path="/users/user/:id" element={<User />} />
-      <Route path="/users/edit/:userId" element={<UpdateUser />} /> {/* Add this route */}
+      <Route path="/users/edit/:userId" element={<UpdateUser />} />
       <Route path="/login" element={<Login />} />
     </Route>
   )

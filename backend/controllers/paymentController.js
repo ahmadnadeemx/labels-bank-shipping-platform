@@ -117,7 +117,7 @@ const confirmPayment = async (req, res) => {
       sendErrorResponse(res, "Payment failed", 400);
     }
   } catch (error) {
-    console.log("error : ", error);
+    console.log("error e: ", error);
     sendErrorResponse(res, "Failed to confirm payment", 500, error);
   }
 };

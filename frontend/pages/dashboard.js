@@ -50,7 +50,7 @@ export default function Dashboard() {
       if (orderResponse?.success) {
         setCurrentOrder(orderResponse.data);
         setShowPaymentModal(true);
-        toast.success("File uploaded successfully! Proceed to payment.");
+        toast.success("File uploaded successfully!");
       }
     } catch (error) {
       toast.error(error.message || "Failed to process file");
@@ -63,7 +63,6 @@ export default function Dashboard() {
     setShowPaymentModal(false);
     setCurrentOrder(null);
     fetchOrders(); // Refresh orders list
-    toast.success("Payment successful! Your order is being processed.");
   };
 
   const handlePaymentCancel = () => {

@@ -14,48 +14,43 @@ const storage = new CloudinaryStorage({
   cloudinary: cloudinary,
   params: {
     folder: "labelsbank",
-    resource_type: "auto", // This allows all file types including CSV
+    resource_type: "auto",
     format: async (req, file) => {
-      // Get file extension
       const ext = file.originalname.split(".").pop();
       return ext;
     },
     public_id: (req, file) => {
-      // Generate unique filename
       return `file_${Date.now()}_${Math.random().toString(36).substring(7)}`;
     },
   },
 });
 
 // File filter - only allow specific file types
-const fileFilter = (req, file, cb) => {
-  const allowedTypes = [
-    "text/csv",
-    "application/vnd.ms-excel",
-    "application/pdf",
-    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-    "application/zip",
-  ];
-
-  if (allowedTypes.includes(file.mimetype)) {
+const csvOnlyFilter = (req, file, cb) => {
+  if (
+    file.mimetype === "text/csv" ||
+    file.mimetype === "application/vnd.ms-excel"
+  ) {
     cb(null, true);
   } else {
-    cb(
-      new Error(
-        "Invalid file type. Only CSV, PDF, DOCX, and ZIP files are allowed."
-      ),
-      false
-    );
+    cb(new Error("Only CSV files are allowed as input."), false);
   }
 };
+const anyFileFilter = (req, file, cb) => {
+  cb(null, true);
+};
 
-// Configure multer
-const upload = multer({
-  storage: storage,
-  fileFilter: fileFilter,
-  limits: {
-    fileSize: 50 * 1024 * 1024, // 50MB limit
-  },
+// Multer configs
+const uploadInput = multer({
+  storage,
+  fileFilter: csvOnlyFilter,
+  limits: { fileSize: 50 * 1024 * 1024 },
+});
+
+const uploadOutput = multer({
+  storage,
+  fileFilter: anyFileFilter,
+  limits: { fileSize: 200 * 1024 * 1024 }, // bigger limit if needed
 });
 
 // Upload file to Cloudinary (alternative method if needed)
@@ -94,7 +89,8 @@ const deleteFile = async (publicId) => {
 };
 
 module.exports = {
-  upload,
+  uploadInput,
+  uploadOutput,
   uploadFileDirect,
   deleteFile,
   cloudinary,

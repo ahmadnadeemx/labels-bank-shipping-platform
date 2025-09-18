@@ -10,6 +10,8 @@ const userRoutes = require("./routes/userRoutes");
 const orderRoutes = require("./routes/orderRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
 const fileRoutes = require("./routes/fileRoutes");
+const adminOrderRoutes = require('./routes/adminOrderRoutes');
+
 const {
   parseToken,
   protect, // login required
@@ -59,6 +61,7 @@ app.get("/", (req, res) => {
 app.use(parseToken); // add user in req.user
 
 app.use("/api/auth/admin", adminRoutes);
+app.use("/api/admin", adminOrderRoutes); 
 app.use("/api/users", userRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/payments", paymentRoutes);

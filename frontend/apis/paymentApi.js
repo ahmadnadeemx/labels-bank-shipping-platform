@@ -14,6 +14,7 @@ export const confirmPayment = async (paymentId) => {
     const response = await axiosInstance.post(`/payments/confirm/${paymentId}`);
     return response.data;
   } catch (error) {
+    console.log(555555555555555)
     throw error;
   }
 };

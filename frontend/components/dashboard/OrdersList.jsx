@@ -78,7 +78,8 @@ const OrderCard = ({ order, onPayNow }) => {
   const downloadFile = (file, filename) => {
     const link = document.createElement("a");
     link.href = file.url;
-    link.download = filename || file.name;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
