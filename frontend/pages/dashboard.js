@@ -74,7 +74,7 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-blue-50 to-cyan-50 py-8">
-      <div className="container mx-auto px-4 max-w-7xl">
+      <div className="container mx-auto px-2 sm:px-2 max-w-7xl">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -89,29 +89,29 @@ export default function Dashboard() {
           </p>
         </motion.div>
 
-        {/* Main Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
-          {/* Left Column - Upload Section */}
-          <div className="space-y-8">
+        {/* Top Section - Upload and Info Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+          {/* Upload Section - Takes 2/3 width on large screens */}
+          <div className="lg:col-span-2">
             <UploadSection
               onFileUpload={handleFileUpload}
               isLoading={processingOrder}
             />
           </div>
-
-          {/* Right Column - Orders List */}
-          <div className="space-y-8">
-            <OrdersList
-              orders={orders}
-              loading={loading}
-              onRefresh={fetchOrders}
-            />
+          
+          {/* Info Cards - Takes 1/3 width on large screens */}
+          <div className="space-y-6">
+            <InfoCards />
           </div>
         </div>
 
-        {/* Info Section */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <InfoCards />
+        {/* Bottom Section - Orders List */}
+        <div className="grid grid-cols-1 gap-8">
+          <OrdersList
+            orders={orders}
+            loading={loading}
+            onRefresh={fetchOrders}
+          />
         </div>
 
         {/* Payment Modal for new orders */}
