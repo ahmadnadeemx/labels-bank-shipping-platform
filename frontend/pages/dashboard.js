@@ -4,10 +4,9 @@ import { useAuth } from "@/context/AuthContext";
 import UploadSection from "@/components/dashboard/UploadSection";
 import OrdersList from "@/components/dashboard/OrdersList";
 import PaymentModal from "@/components/dashboard/PaymentModal";
-import { getOrders, createOrder } from "@/apis/orderApi";
-import { createPaymentIntent } from "@/apis/paymentApi";
-import { uploadFile } from "@/apis/fileApi";
 import InfoCards from "@/components/dashboard/InfoCards";
+import { getOrders, createOrder } from "@/apis/orderApi";
+import { uploadFile } from "@/apis/fileApi";
 import toast from "react-hot-toast";
 
 export default function Dashboard() {
@@ -63,13 +62,14 @@ export default function Dashboard() {
   const handlePaymentSuccess = () => {
     setShowPaymentModal(false);
     setCurrentOrder(null);
-    fetchOrders();
+    fetchOrders(); // Refresh orders list
     toast.success("Payment successful! Your order is being processed.");
   };
 
   const handlePaymentCancel = () => {
     setShowPaymentModal(false);
     setCurrentOrder(null);
+    toast("You can complete payment later from your orders list.");
   };
 
   return (
@@ -85,7 +85,7 @@ export default function Dashboard() {
             Welcome back, {userData?.name}!
           </h1>
           <p className="text-slate-600">
-            Upload your files and manage your label orders
+            Upload your CSV files and manage your label orders
           </p>
         </motion.div>
 
@@ -114,7 +114,7 @@ export default function Dashboard() {
           <InfoCards />
         </div>
 
-        {/* Payment Modal */}
+        {/* Payment Modal for new orders */}
         {showPaymentModal && currentOrder && (
           <PaymentModal
             order={currentOrder}

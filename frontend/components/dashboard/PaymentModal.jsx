@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, CreditCard, CheckCircle, Loader2 } from "lucide-react";
+import { X, CreditCard, CheckCircle, Loader2, FileText } from "lucide-react";
 import { loadStripe } from "@stripe/stripe-js";
 import {
   Elements,
@@ -19,11 +19,11 @@ const PaymentForm = ({ order, onSuccess, onCancel }) => {
   const stripe = useStripe();
   const elements = useElements();
   const [processing, setProcessing] = useState(false);
-  const [paymentIntent, setPaymentIntent] = useState(null);
   const [clientSecret, setClientSecret] = useState(null);
 
-  // Fixed price for the service
-  const price = 29.99;
+  // Calculate price based on label count
+  const pricePerLabel = 3;
+  const totalAmount = order.totalAmount || (order.labelCount || 1) * pricePerLabel;
 
   // Create payment intent when component mounts
   useEffect(() => {
@@ -31,14 +31,10 @@ const PaymentForm = ({ order, onSuccess, onCancel }) => {
       try {
         const paymentResponse = await createPayment({
           orderId: order._id,
-          amount: price,
+          amount: totalAmount,
         });
 
         if (paymentResponse?.success) {
-          setPaymentIntent({
-            id: paymentResponse.data.paymentId,
-            clientSecret: paymentResponse.data.clientSecret,
-          });
           setClientSecret(paymentResponse.data.clientSecret);
         } else {
           throw new Error("Failed to create payment intent");
@@ -49,10 +45,10 @@ const PaymentForm = ({ order, onSuccess, onCancel }) => {
       }
     };
 
-    if (order && !paymentIntent) {
+    if (order && !clientSecret) {
       createPaymentIntent();
     }
-  }, [order, paymentIntent]);
+  }, [order, totalAmount, clientSecret]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -79,7 +75,7 @@ const PaymentForm = ({ order, onSuccess, onCancel }) => {
 
       if (confirmedIntent.status === "succeeded") {
         // Confirm payment on our server
-        await confirmPayment(paymentIntent.id);
+        await confirmPayment(order.paymentId || confirmedIntent.id);
         onSuccess();
         toast.success("Payment successful!");
       }
@@ -94,21 +90,37 @@ const PaymentForm = ({ order, onSuccess, onCancel }) => {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <div className="bg-slate-50 rounded-lg p-4">
-        <div className="flex justify-between items-center mb-4">
-          <span className="text-slate-600">Order Total:</span>
-          <span className="text-2xl font-bold text-indigo-600">${price}</span>
+        <div className="flex items-center gap-3 mb-4">
+          <FileText className="text-indigo-500" size={20} />
+          <div>
+            <h3 className="font-medium text-slate-800">{order.inputFile?.name}</h3>
+            <p className="text-sm text-slate-500">{order.labelCount || "Calculating"} labels</p>
+          </div>
         </div>
 
-        <div className="space-y-3">
-          <div className="flex items-center gap-2 text-sm text-slate-600">
-            <CheckCircle size={14} className="text-green-500" />
-            File: {order.inputFile?.name}
+        <div className="space-y-2 mb-4">
+          <div className="flex justify-between items-center">
+            <span className="text-slate-600">Label Count:</span>
+            <span className="font-medium">{order.labelCount || "Calculating..."}</span>
           </div>
-          <div className="flex items-center gap-2 text-sm text-slate-600">
+          <div className="flex justify-between items-center">
+            <span className="text-slate-600">Price per Label:</span>
+            <span className="font-medium">$3.00</span>
+          </div>
+          <div className="border-t border-slate-200 pt-2 flex justify-between items-center">
+            <span className="text-slate-800 font-medium">Total Amount:</span>
+            <span className="text-2xl font-bold text-indigo-600">
+              ${totalAmount.toFixed(2)}
+            </span>
+          </div>
+        </div>
+
+        <div className="space-y-3 text-sm text-slate-600">
+          <div className="flex items-center gap-2">
             <CheckCircle size={14} className="text-green-500" />
             Professional label creation
           </div>
-          <div className="flex items-center gap-2 text-sm text-slate-600">
+          <div className="flex items-center gap-2">
             <CheckCircle size={14} className="text-green-500" />
             Fast delivery (24-48 hours)
           </div>
@@ -158,7 +170,7 @@ const PaymentForm = ({ order, onSuccess, onCancel }) => {
           ) : (
             <>
               <CreditCard size={18} />
-              Pay ${price}
+              Pay ${totalAmount.toFixed(2)}
             </>
           )}
         </button>

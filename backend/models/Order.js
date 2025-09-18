@@ -5,13 +5,13 @@ const OrderSchema = new mongoose.Schema(
     userId: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
 
     inputFile: {
-      url: { type: String, required: true },  // file storage link (S3, local, etc.)
-      name: { type: String },                 // original filename
-      type: { type: String },                 // pdf, docx, zip, etc.
+      url: { type: String, required: true },
+      name: { type: String },
+      type: { type: String },
     },
 
     outputFile: {
-      url: { type: String },   // admin uploaded result
+      url: { type: String },
       name: { type: String },
       type: { type: String },
     },
@@ -24,7 +24,17 @@ const OrderSchema = new mongoose.Schema(
       default: "pending",
     },
 
-    note: { type: String }, // optional admin note
+    labelCount: {
+      type: Number,
+      default: 0,
+    },
+
+    totalAmount: {
+      type: Number,
+      default: 0,
+    },
+
+    note: { type: String },
   },
   { timestamps: true }
 );

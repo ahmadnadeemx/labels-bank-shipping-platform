@@ -1,6 +1,6 @@
-const cloudinary = require('cloudinary').v2;
-const { CloudinaryStorage } = require('multer-storage-cloudinary');
-const multer = require('multer');
+const cloudinary = require("cloudinary").v2;
+const { CloudinaryStorage } = require("multer-storage-cloudinary");
+const multer = require("multer");
 
 // Configure Cloudinary
 cloudinary.config({
@@ -13,11 +13,11 @@ cloudinary.config({
 const storage = new CloudinaryStorage({
   cloudinary: cloudinary,
   params: {
-    folder: 'labelsbank',
-    resource_type: 'auto', // This allows all file types including CSV
+    folder: "labelsbank",
+    resource_type: "auto", // This allows all file types including CSV
     format: async (req, file) => {
       // Get file extension
-      const ext = file.originalname.split('.').pop();
+      const ext = file.originalname.split(".").pop();
       return ext;
     },
     public_id: (req, file) => {
@@ -30,16 +30,22 @@ const storage = new CloudinaryStorage({
 // File filter - only allow specific file types
 const fileFilter = (req, file, cb) => {
   const allowedTypes = [
-    'text/csv',
-    'application/pdf',
-    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-    'application/zip'
+    "text/csv",
+    "application/vnd.ms-excel",
+    "application/pdf",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "application/zip",
   ];
-  
+
   if (allowedTypes.includes(file.mimetype)) {
     cb(null, true);
   } else {
-    cb(new Error('Invalid file type. Only CSV, PDF, DOCX, and ZIP files are allowed.'), false);
+    cb(
+      new Error(
+        "Invalid file type. Only CSV, PDF, DOCX, and ZIP files are allowed."
+      ),
+      false
+    );
   }
 };
 
@@ -55,18 +61,22 @@ const upload = multer({
 // Upload file to Cloudinary (alternative method if needed)
 const uploadFileDirect = async (fileBuffer, fileName) => {
   try {
-    const result = await cloudinary.uploader.upload_stream(
-      {
-        folder: 'labelsbank',
-        resource_type: 'auto',
-        public_id: `file_${Date.now()}_${Math.random().toString(36).substring(7)}`
-      },
-      (error, result) => {
-        if (error) throw error;
-        return result;
-      }
-    ).end(fileBuffer);
-    
+    const result = await cloudinary.uploader
+      .upload_stream(
+        {
+          folder: "labelsbank",
+          resource_type: "auto",
+          public_id: `file_${Date.now()}_${Math.random()
+            .toString(36)
+            .substring(7)}`,
+        },
+        (error, result) => {
+          if (error) throw error;
+          return result;
+        }
+      )
+      .end(fileBuffer);
+
     return result;
   } catch (error) {
     throw new Error(`File upload failed: ${error.message}`);
