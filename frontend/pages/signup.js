@@ -88,57 +88,45 @@ const Signup = () => {
   };
 
   return (
-    <div className="bg-white flex flex-col items-center min-h-screen pt-10 px-4 sm:pt-16 sm:px-6 md:pt-20 md:px-8">
+    <div className="bg-gradient-to-b from-gray-50 to-gray-200 min-h-screen flex flex-col justify-center items-center px-4 sm:px-6">
+      {/* Logo */}
       <motion.div
-        initial={{ opacity: 0, y: -10 }}
+        initial={{ opacity: 0, y: 25 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{
-          type: "spring",
-          stiffness: 300,
-          damping: 10,
-          duration: 0.5,
-        }}
+        transition={{ duration: 0.7 }}
       >
         <Image
           src="/images/logo.png"
           alt="LABELS BANK logo"
-          width={80}
-          height={80}
-          className="mb-8 sm:mb-10"
+          width={90}
+          height={90}
+          className="mb-8"
         />
       </motion.div>
 
+      {/* Card */}
       <motion.form
         onSubmit={handleSignup}
-        initial={{ opacity: 0, y: 10 }}
+        initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
-        className="w-full max-w-md sm:max-w-lg md:max-w-3xl bg-white rounded-lg shadow-md p-4 sm:p-6 md:p-8"
+        transition={{ duration: 0.9, delay: 0.2 }}
+        className="w-full max-w-xl bg-white rounded-2xl shadow-lg p-6 sm:p-8"
         autoComplete="off"
       >
-        <motion.div
-          initial={{ y: -5, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.1, duration: 0.3 }}
-          className="bg-black text-white p-4 sm:p-5 rounded-md shadow-lg mb-5 sm:mb-6"
-        >
-          <h2 className="text-base sm:text-lg font-normal select-none">
-            Create Your Account
+        {/* Header */}
+        <div className="text-center mb-8">
+          <h2 className="text-xl sm:text-2xl font-semibold text-gray-900">
+            Create Your Account ✨
           </h2>
-          <p className="text-xs sm:text-sm font-light mt-1 select-none">
+          <p className="text-gray-500 text-sm sm:text-base mt-1">
             Join us today
           </p>
-        </motion.div>
+        </div>
 
-        {/* Full Name Field with Icon */}
-        <motion.div
-          initial={{ y: 5, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.2, duration: 0.3 }}
-          className="relative"
-        >
+        {/* Full Name */}
+        <div className="mb-5">
           <input
-            className="w-full border-b-2 border-gray-300 focus:outline-none focus:border-black mb-4 sm:mb-5 pb-1 text-gray-600 text-sm sm:text-base transition-all duration-200 pl-8"
+            className="w-full border rounded-lg px-4 py-3 text-gray-700 text-sm sm:text-base focus:ring-2 focus:ring-black focus:outline-none transition duration-300"
             placeholder="Full Name"
             required
             type="text"
@@ -146,20 +134,12 @@ const Signup = () => {
             value={formData.name}
             onChange={handleChange}
           />
-          <span className="absolute left-0 top-1/2 -mt-3 transform -translate-y-1/2 text-gray-500">
-            <FaUser className="text-sm" />
-          </span>
-        </motion.div>
+        </div>
 
-        {/* Email Field with Icon */}
-        <motion.div
-          initial={{ y: 5, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.25, duration: 0.3 }}
-          className="relative"
-        >
+        {/* Email */}
+        <div className="mb-5">
           <input
-            className="w-full border-b-2 border-gray-300 focus:outline-none focus:border-black mb-4 sm:mb-5 pb-1 text-gray-600 text-sm sm:text-base transition-all duration-200 pl-8"
+            className="w-full border rounded-lg px-4 py-3 text-gray-700 text-sm sm:text-base focus:ring-2 focus:ring-black focus:outline-none transition duration-300"
             placeholder="Email Address"
             required
             type="email"
@@ -167,86 +147,48 @@ const Signup = () => {
             value={formData.email}
             onChange={handleChange}
           />
-          <span className="absolute left-0 top-1/2 -mt-3 transform -translate-y-1/2 text-gray-500">
-            <FaEnvelope className="text-sm" />
-          </span>
-        </motion.div>
+        </div>
 
-        {/* Contact Number Field with Icon */}
-        <motion.div
-          initial={{ y: 5, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.3, duration: 0.3 }}
-          className="relative"
-        >
+        {/* Contact Number */}
+        <div className="mb-5">
           <input
-            className="w-full border-b-2 border-gray-300 focus:outline-none focus:border-black mb-4 sm:mb-5 pb-1 text-gray-600 text-sm sm:text-base transition-all duration-200 pl-8"
+            className="w-full border rounded-lg px-4 py-3 text-gray-700 text-sm sm:text-base focus:ring-2 focus:ring-black focus:outline-none transition duration-300"
             placeholder="Contact Number"
             required
             type="tel"
             name="contactNo"
             value={formData.contactNo}
             onChange={(e) => {
-              // Allow only numbers and limit to 15 characters
               const value = e.target.value.replace(/\D/g, "").slice(0, 15);
               setFormData((prev) => ({ ...prev, contactNo: value }));
             }}
             pattern="[0-9]{10,15}"
             title="Please enter a valid phone number (10-15 digits)"
           />
-          <span className="absolute left-0 top-1/2 -mt-3 transform -translate-y-1/2 text-gray-500">
-            <FaPhone className="text-sm" />
-          </span>
-        </motion.div>
+        </div>
 
-        {/* Gender Selection Field */}
-        <motion.div
-          initial={{ y: 5, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.32, duration: 0.3 }}
-          className="relative mb-4 sm:mb-5"
-        >
-          <div className="flex items-center border-b-2 border-gray-300 focus-within:border-black transition-all duration-200 pb-1">
-            <span className="text-gray-500 mr-2">
-              {formData.gender === "Male" ? (
-                <FaMars className="text-sm" />
-              ) : formData.gender === "Female" ? (
-                <FaVenus className="text-sm" />
-              ) : formData.gender === "Other" ? (
-                <FaNeuter className="text-sm" />
-              ) : (
-                <FaUser className="text-sm" />
-              )}
-            </span>
-            <select
-              className="w-full bg-transparent focus:outline-none text-gray-600 text-sm sm:text-base appearance-none py-1"
-              required
-              name="gender"
-              value={formData.gender}
-              onChange={handleChange}
-            >
-              <option value="" disabled>
-                Select Gender
-              </option>
-              <option value="Male">Male</option>
-              <option value="Female">Female</option>
-              <option value="Other">Other</option>
-            </select>
-            <span className="text-gray-400 pointer-events-none absolute right-0">
-              ▼
-            </span>
-          </div>
-        </motion.div>
+        {/* Gender */}
+        <div className="mb-5">
+          <select
+            className="w-full border rounded-lg px-4 py-3 text-gray-700 text-sm sm:text-base focus:ring-2 focus:ring-black focus:outline-none transition duration-300 bg-white"
+            required
+            name="gender"
+            value={formData.gender}
+            onChange={handleChange}
+          >
+            <option value="" disabled>
+              Select Gender
+            </option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
 
-        {/* Password Field with Icon and Eye */}
-        <motion.div
-          initial={{ y: 5, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.35, duration: 0.3 }}
-          className="relative"
-        >
+        {/* Password */}
+        <div className="relative mb-5">
           <input
-            className="w-full border-b-2 border-gray-300 focus:outline-none focus:border-black mb-4 sm:mb-5 pb-1 text-gray-600 text-sm sm:text-base transition-all duration-200 pl-8 pr-10"
+            className="w-full border rounded-lg px-4 py-3 text-gray-700 text-sm sm:text-base pr-10 focus:ring-2 focus:ring-black focus:outline-none transition duration-300"
             placeholder="Password"
             required
             type={showPassword ? "text" : "password"}
@@ -255,26 +197,18 @@ const Signup = () => {
             onChange={handleChange}
             minLength={6}
           />
-          <span className="absolute left-0 top-1/2 -mt-3 transform -translate-y-1/2 text-gray-500">
-            <FaLock className="text-sm" />
-          </span>
           <span
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-2 top-1/2 -mt-4 transform -translate-y-1/2 text-gray-500 hover:text-black cursor-pointer"
+            className="absolute right-3 top-1/2 transform -translate-y-1/2 cursor-pointer text-gray-400 hover:text-black transition duration-200"
           >
             {showPassword ? <FaEyeSlash /> : <FaEye />}
           </span>
-        </motion.div>
+        </div>
 
-        {/* Confirm Password Field with Icon and Eye */}
-        <motion.div
-          initial={{ y: 5, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.4, duration: 0.3 }}
-          className="relative"
-        >
+        {/* Confirm Password */}
+        <div className="relative mb-6">
           <input
-            className="w-full border-b-2 border-gray-300 focus:outline-none focus:border-black mb-6 sm:mb-7 pb-1 text-gray-600 text-sm sm:text-base transition-all duration-200 pl-8 pr-10"
+            className="w-full border rounded-lg px-4 py-3 text-gray-700 text-sm sm:text-base pr-10 focus:ring-2 focus:ring-black focus:outline-none transition duration-300"
             placeholder="Confirm Password"
             required
             type={showConfirmPassword ? "text" : "password"}
@@ -282,57 +216,114 @@ const Signup = () => {
             value={formData.confirmPassword}
             onChange={handleChange}
           />
-          <span className="absolute left-0 top-1/2 -mt-3 transform -translate-y-1/2 text-gray-500">
-            <FaLock className="text-sm" />
-          </span>
           <span
             onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-            className="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-black cursor-pointer -mt-4"
+            className="absolute right-3 top-1/2 transform -translate-y-1/2 cursor-pointer text-gray-400 hover:text-black transition duration-200"
           >
             {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
           </span>
-        </motion.div>
+        </div>
 
-        {/* Bottom Area */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.45, duration: 0.3 }}
-          className="flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-2"
-        >
-          <p className="text-xs sm:text-sm text-gray-700 text-center sm:text-left select-none">
-            Already have an account?
+        {/* Login + Signup */}
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p className="text-xs sm:text-sm text-gray-600 text-center sm:text-left">
+            Already have an account?{" "}
             <MotionLink
-              className="bg-black text-white text-xs font-bold px-3 py-2 rounded-full shadow ml-3 sm:ml-6 inline-block"
-              whileHover={{
-                scale: 1.05,
-                boxShadow: "0 4px 12px rgba(0,0,0,0.2)",
-                transition: { duration: 0.2 },
-              }}
               href="/login"
+              className="ml-1 text-black font-medium hover:text-gray-700 hover:underline"
+              whileHover={{ scale: 1.05 }}
             >
-              LOGIN NOW!
+              Login
             </MotionLink>
           </p>
 
+          {/* Mobile */}
           <motion.button
-            className="bg-black text-white font-bold px-6 py-3 rounded shadow w-full sm:w-auto disabled:opacity-70 cursor-pointer"
+            className={`sm:hidden font-semibold px-6 py-3 rounded-lg shadow-md w-full sm:w-auto transition duration-300 flex items-center justify-center 
+  ${
+    isLoading
+      ? "bg-gray-600 text-white cursor-not-allowed"
+      : "bg-black text-white hover:bg-gray-800 cursor-pointer"
+  }`}
             type="submit"
             disabled={isLoading}
-            whileHover={
-              !isLoading
-                ? {
-                    scale: 1.03,
-                    boxShadow: "0 6px 16px rgba(0,0,0,0.2)",
-                    transition: { duration: 0.2 },
-                  }
-                : {}
-            }
-            whileTap={!isLoading ? { scale: 0.98 } : {}}
+            whileHover={{
+              scale: isLoading ? 1 : 1.05,
+              boxShadow: isLoading ? "none" : "0px 6px 20px rgba(0,0,0,0.25)",
+            }}
           >
-            {isLoading ? "Processing..." : "SIGN UP"}
+            {isLoading ? (
+              <>
+                <svg
+                  className="animate-spin -ml-1 mr-2 h-5 w-5 text-white"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <circle
+                    className="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                  ></circle>
+                  <path
+                    className="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.4 0 0 5.4 0 12h4zm2 
+               5.3A8 8 0 014 12H0c0 3 1.1 5.8 3 7.9l3-2.6z"
+                  ></path>
+                </svg>
+                Processing...
+              </>
+            ) : (
+              "Sign Up"
+            )}
           </motion.button>
-        </motion.div>
+
+          {/* Desktop */}
+          <motion.button
+            className={`hidden sm:flex font-semibold px-6 py-3 rounded-lg shadow-md w-full sm:w-auto transition duration-300 items-center justify-center 
+  ${
+    isLoading
+      ? "bg-gray-600 text-white cursor-not-allowed"
+      : "bg-black text-white hover:bg-gray-800 cursor-pointer"
+  }`}
+            type="submit"
+            disabled={isLoading}
+            whileHover={{
+              scale: isLoading ? 1 : 1.05,
+              boxShadow: isLoading ? "none" : "0px 6px 20px rgba(0,0,0,0.25)",
+            }}
+          >
+            {isLoading ? (
+              <svg
+                className="animate-spin h-5 w-5 text-white"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+              >
+                <circle
+                  className="opacity-25"
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  strokeWidth="4"
+                ></circle>
+                <path
+                  className="opacity-75"
+                  fill="currentColor"
+                  d="M4 12a8 8 0 018-8V0C5.4 0 0 5.4 0 12h4zm2 
+             5.3A8 8 0 014 12H0c0 3 1.1 5.8 3 7.9l3-2.6z"
+                ></path>
+              </svg>
+            ) : (
+              "Sign Up"
+            )}
+          </motion.button>
+        </div>
       </motion.form>
     </div>
   );

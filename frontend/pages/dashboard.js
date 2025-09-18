@@ -89,8 +89,16 @@ export default function Dashboard() {
           </p>
         </motion.div>
 
-        {/* Top Section - Upload and Info Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+        {/* Mobile Layout: Upload Section First */}
+        <div className="lg:hidden space-y-8 mb-8">
+          <UploadSection
+            onFileUpload={handleFileUpload}
+            isLoading={processingOrder}
+          />
+        </div>
+
+        {/* Desktop Layout: Upload and Info Cards Side by Side */}
+        <div className="hidden lg:grid lg:grid-cols-3 gap-8 mb-8">
           {/* Upload Section - Takes 2/3 width on large screens */}
           <div className="lg:col-span-2">
             <UploadSection
@@ -105,13 +113,18 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* Bottom Section - Orders List */}
-        <div className="grid grid-cols-1 gap-8">
+        {/* Orders List Section - Below Upload on Mobile, Below Both on Desktop */}
+        <div className="mb-8">
           <OrdersList
             orders={orders}
             loading={loading}
             onRefresh={fetchOrders}
           />
+        </div>
+
+        {/* Info Cards Section - Only shown at bottom on Mobile */}
+        <div className="lg:hidden">
+          <InfoCards />
         </div>
 
         {/* Payment Modal for new orders */}
