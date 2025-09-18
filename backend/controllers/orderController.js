@@ -1,14 +1,12 @@
+const fs = require("fs");
+const axios = require("axios");
+const csvParser = require("csv-parser");
 const Order = require("../models/Order");
-const Payment = require("../models/Payment");
-const User = require("../models/User");
 const {
   sendSuccessResponse,
   sendErrorResponse,
 } = require("../utils/responseUtils");
-const {
-  sendNewOrderEmailToAdmin,
-  sendOrderCompletedEmailToUser,
-} = require("../services/emailService");
+const { sendNewOrderEmailToAdmin } = require("../services/emailService");
 
 // Create a new order
 const createOrder = async (req, res) => {
@@ -16,21 +14,41 @@ const createOrder = async (req, res) => {
     const { inputFile } = req.body;
     const userId = req.user._id;
 
-    // Calculate label count from CSV file
-    let labelCount = 0;
-    if (inputFile.url && inputFile.name.endsWith(".csv")) {
-      try {
-        // For simplicity, we'll assume the label count is the number of rows minus header
-        // In a real implementation, you might want to download and parse the CSV
-        // For now, we'll set a default or use a placeholder
-        labelCount = 10; // Default value, will be updated when admin processes
-      } catch (error) {
-        console.error("Error calculating label count:", error);
-        labelCount = 0;
-      }
+    // Ensure only CSV files are allowed
+    if (!inputFile || !inputFile.name.endsWith(".csv")) {
+      return sendErrorResponse(
+        res,
+        "Only CSV files are allowed as input.",
+        400
+      );
     }
 
-    // Create order with pending status
+    let labelCount = 0;
+
+    try {
+      // Download CSV file from Cloudinary (or any URL)
+      const response = await axios.get(inputFile.url, {
+        responseType: "stream",
+      });
+
+      // Parse CSV and count rows
+      let rowCount = 0;
+      await new Promise((resolve, reject) => {
+        response.data
+          .pipe(csvParser())
+          .on("data", () => rowCount++)
+          .on("end", resolve)
+          .on("error", reject);
+      });
+
+      // Subtract 1 for header row
+      labelCount = Math.max(0, rowCount);
+    } catch (error) {
+      console.error("Error parsing CSV file:", error);
+      return sendErrorResponse(res, "Failed to process CSV file", 500);
+    }
+
+    // Create order
     const order = new Order({
       userId,
       inputFile,
@@ -40,9 +58,14 @@ const createOrder = async (req, res) => {
     });
 
     await order.save();
-
-    // Populate user data for response
     await order.populate("userId", "name email");
+
+    // Send email notification to admin
+    await sendNewOrderEmailToAdmin(
+      order._id,
+      order.userId.name,
+      order.userId.email
+    );
 
     sendSuccessResponse(res, order, "Order created successfully", 201);
   } catch (error) {
