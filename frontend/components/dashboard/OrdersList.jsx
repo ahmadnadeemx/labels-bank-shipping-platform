@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   FileText,
@@ -18,14 +18,20 @@ import {
 } from "lucide-react";
 import { formatDate, formatTime } from "@/utils/dateUtils";
 import PaymentModal from "./PaymentModal";
+import useScreenSize from "@/hooks/useScreenSize";
+import { useAuth } from "@/context/AuthContext";
 
 const StatusBadge = ({ status }) => {
+  const { width, height } = useScreenSize();
+
+  console.log("width : ", width);
+
   const statusConfig = {
     pending: {
       icon: Clock,
       color: "text-amber-600 bg-amber-100 border border-amber-200",
-      label: "Pending",
-      shortLabel: "Pending",
+      label: width > 800 ? "Pending Payment" : "Pending",
+      shortLabel: width > 800 ? "Pending Payment" : "Pending",
     },
     processing: {
       icon: Loader2,
@@ -110,8 +116,7 @@ const OrderCard = ({ order, onPayNow }) => {
             </div>
             <div className="min-w-0 flex-1">
               <h3 className="font-medium text-slate-800 text-sm sm:text-base truncate">
-                {truncateFileName(order.inputFile?.name) ||
-                  "Shipping Labels Order"}
+                Order # {order._id ? order._id.slice(-8) : "--------"}
               </h3>
               <p className="text-xs sm:text-sm text-slate-500 flex items-center gap-1 mt-1 flex-wrap">
                 <Calendar size={12} className="flex-shrink-0" />
@@ -133,6 +138,18 @@ const OrderCard = ({ order, onPayNow }) => {
           </div>
         </div>
       </div>
+
+      {order.status === "processing" && (
+        <div
+          className={`mt-4 p-3 bg-amber-50 rounded-t-none border border-amber-100`}
+        >
+          <p className="text-sm text-amber-800">
+            Your order is being processed manually. It usually takes about{" "}
+            <span className="font-medium">1–1.5 hours</span>. You’ll receive an
+            email once it’s ready — no need to wait here.
+          </p>
+        </div>
+      )}
 
       {/* Expanded Content */}
       <AnimatePresence>
@@ -243,12 +260,19 @@ export default function OrdersList({ orders, loading, onRefresh }) {
   const [refreshing, setRefreshing] = useState(false);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [selectedOrder, setSelectedOrder] = useState(null);
+  const { isLogin } = useAuth();
 
   const handleRefresh = async () => {
     setRefreshing(true);
     await onRefresh();
     setRefreshing(false);
   };
+
+  useEffect(() => {
+    if (isLogin) {
+      handleRefresh();
+    }
+  }, [isLogin]);
 
   const handlePayNow = (order) => {
     setSelectedOrder(order);

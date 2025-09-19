@@ -19,44 +19,16 @@ const PaymentForm = ({ order, onSuccess, onCancel }) => {
   const stripe = useStripe();
   const elements = useElements();
   const [processing, setProcessing] = useState(false);
-  const [clientSecret, setClientSecret] = useState(null);
 
   // Calculate price based on label count
   const pricePerLabel = 3;
   const totalAmount =
     order.totalAmount || (order.labelCount || 1) * pricePerLabel;
 
-  // Create payment intent when component mounts
-  useEffect(() => {
-    const createPaymentIntent = async () => {
-      try {
-        const paymentResponse = await createPayment({
-          orderId: order._id,
-          amount: totalAmount,
-        });
-
-        if (paymentResponse?.success) {
-          setClientSecret(paymentResponse.data.clientSecret);
-          // ✅ Save paymentId into the current order
-          order.paymentId = paymentResponse.data.paymentId;
-        } else {
-          throw new Error("Failed to create payment intent");
-        }
-      } catch (error) {
-        toast.error("Failed to initialize payment");
-        console.error("Payment intent creation error:", error);
-      }
-    };
-
-    if (order && !clientSecret) {
-      createPaymentIntent();
-    }
-  }, [order, totalAmount, clientSecret]);
-
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!stripe || !elements || !clientSecret) {
+    if (!stripe || !elements) {
       toast.error("Payment system not ready. Please try again.");
       return;
     }
@@ -64,6 +36,18 @@ const PaymentForm = ({ order, onSuccess, onCancel }) => {
     setProcessing(true);
 
     try {
+      // Create payment intent
+      const paymentResponse = await createPayment({
+        orderId: order._id,
+        amount: totalAmount,
+      });
+
+      if (!paymentResponse?.success) {
+        throw new Error("Failed to create payment intent");
+      }
+
+      const { clientSecret, paymentId } = paymentResponse.data;
+
       // Confirm payment with Stripe
       const { error: confirmError, paymentIntent: confirmedIntent } =
         await stripe.confirmCardPayment(clientSecret, {
@@ -77,13 +61,13 @@ const PaymentForm = ({ order, onSuccess, onCancel }) => {
       }
 
       if (confirmedIntent.status === "succeeded") {
-        // ✅ Always use MongoDB paymentId
-        await confirmPayment(order.paymentId);
+        await confirmPayment(paymentId);
         onSuccess();
         toast.success("Payment successful!");
       }
     } catch (error) {
       console.error("Payment error:", error);
+      toast.error(error.message || "Payment failed. Please try again.");
     } finally {
       setProcessing(false);
     }
@@ -161,14 +145,14 @@ const PaymentForm = ({ order, onSuccess, onCancel }) => {
           type="button"
           onClick={onCancel}
           disabled={processing}
-          className="flex-1 py-3 px-4 border border-slate-300 text-slate-700 rounded-lg font-medium hover:bg-slate-50 transition-colors disabled:opacity-50"
+          className="flex-1 py-3 px-4 border border-slate-300 text-slate-700 rounded-lg font-medium hover:bg-slate-50 transition-colors disabled:opacity-50 cursor-pointer"
         >
           Cancel
         </button>
         <button
           type="submit"
-          disabled={!stripe || !elements || !clientSecret || processing}
-          className="flex-1 py-3 px-4 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+          disabled={!stripe || !elements || processing}
+          className="flex-1 py-3 px-4 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition-colors disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
         >
           {processing ? (
             <>
@@ -183,27 +167,25 @@ const PaymentForm = ({ order, onSuccess, onCancel }) => {
           )}
         </button>
       </div>
-
-      {!clientSecret && (
-        <div className="text-center py-4">
-          <Loader2
-            className="animate-spin text-indigo-500 mx-auto mb-2"
-            size={20}
-          />
-          <p className="text-sm text-slate-500">
-            Initializing payment system...
-          </p>
-        </div>
-      )}
     </form>
   );
 };
 
 export default function PaymentModal({ order, onSuccess, onCancel }) {
-  console.log("order : ", order);
+  const [initializing, setInitializing] = useState(true);
+
+  // Simulate initialization process
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setInitializing(false);
+    }, 1500);
+
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+      <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4 z-50">
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -217,19 +199,35 @@ export default function PaymentModal({ order, onSuccess, onCancel }) {
               </h2>
               <button
                 onClick={onCancel}
-                className="p-1 text-slate-400 hover:text-slate-600 transition-colors"
+                disabled={initializing}
+                className="p-1 text-slate-400 hover:text-slate-600 transition-colors disabled:opacity-50 cursor-pointer"
               >
                 <X size={20} />
               </button>
             </div>
 
-            <Elements stripe={stripePromise}>
-              <PaymentForm
-                order={order}
-                onSuccess={onSuccess}
-                onCancel={onCancel}
-              />
-            </Elements>
+            {initializing ? (
+              <div className="flex flex-col items-center justify-center py-12">
+                <Loader2
+                  className="animate-spin text-indigo-500 mb-4"
+                  size={40}
+                />
+                <p className="text-slate-600 font-medium text-lg">
+                  Initializing payment system...
+                </p>
+                <p className="text-slate-500 text-sm mt-2">
+                  Please wait a moment
+                </p>
+              </div>
+            ) : (
+              <Elements stripe={stripePromise}>
+                <PaymentForm
+                  order={order}
+                  onSuccess={onSuccess}
+                  onCancel={onCancel}
+                />
+              </Elements>
+            )}
           </div>
         </motion.div>
       </div>

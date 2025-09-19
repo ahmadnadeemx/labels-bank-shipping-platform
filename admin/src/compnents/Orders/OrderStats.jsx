@@ -13,10 +13,11 @@ const StatCard = ({ icon: Icon, label, value, color, delay }) => (
     initial={{ opacity: 0, y: 20 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ delay }}
-    className={`bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md border-l-4 ${color}`}
+    className={`bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-900 p-6 rounded-xl shadow-md border border-gray-200 dark:border-gray-700 ${color} relative overflow-hidden`}
+    whileHover={{ y: -5, transition: { duration: 0.2 } }}
   >
     <div className="flex items-center">
-      <div className="p-3 rounded-full bg-opacity-20 bg-current">
+      <div className={`p-3 rounded-full bg-opacity-20 ${color.split(' ')[0]}`}>
         <Icon className="text-2xl" />
       </div>
       <div className="ml-4">
@@ -28,48 +29,66 @@ const StatCard = ({ icon: Icon, label, value, color, delay }) => (
         </p>
       </div>
     </div>
+    
+    {/* Decorative elements */}
+    <div className="absolute -bottom-4 -right-4 w-16 h-16 rounded-full bg-current opacity-5"></div>
+    <div className="absolute top-2 right-2 w-2 h-2 rounded-full bg-current opacity-20"></div>
   </motion.div>
 );
 
 const OrderStats = ({ stats }) => {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
+    <motion.div 
+      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-6"
+      variants={{
+        hidden: { opacity: 0 },
+        visible: {
+          opacity: 1,
+          transition: {
+            delayChildren: 0.2,
+            staggerChildren: 0.1
+          }
+        }
+      }}
+      initial="hidden"
+      animate="visible"
+    >
       <StatCard
         icon={FiFileText}
         label="Total Orders"
         value={stats.total}
-        color="border-blue-500"
+        color="border-l-4 border-blue-500 text-blue-500"
         delay={0.1}
       />
       <StatCard
         icon={FiClock}
         label="Pending"
         value={stats.pending}
-        color="border-yellow-500"
+        color="border-l-4 border-yellow-500 text-yellow-500"
         delay={0.2}
       />
       <StatCard
         icon={FiAlertCircle}
         label="Processing"
         value={stats.processing}
-        color="border-orange-500"
+        color="border-l-4 border-orange-500 text-orange-500"
         delay={0.3}
       />
       <StatCard
         icon={FiCheckCircle}
         label="Completed"
         value={stats.completed}
-        color="border-green-500"
+        color="border-l-4 border-green-500 text-green-500"
         delay={0.4}
       />
       <StatCard
         icon={FiDollarSign}
         label="Total Revenue"
         value={`$${stats.totalRevenue?.toFixed(2) || '0.00'}`}
-        color="border-purple-500"
+        color="border-l-4 border-purple-500 text-purple-500"
         delay={0.5}
       />
-    </div>
+    </motion.div>
   );
 };
 
