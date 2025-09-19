@@ -24,8 +24,8 @@ import {
 import Header from "../../compnents/Header/Header";
 import OrderStats from "./OrdersComponents/OrderStats";
 import OrderTable from "./OrdersComponents/OrderTable";
-import OrderModal from "./OrdersComponents/OrderModal";
 import { getAdminOrders, getOrderStats } from "../../../Apis/orderApis";
+import { useNavigate } from "react-router-dom"; // Add this import
 
 const Orders = () => {
   const [orders, setOrders] = useState([]);
@@ -37,11 +37,11 @@ const Orders = () => {
     page: 1,
     limit: 10,
   });
-  const [selectedOrder, setSelectedOrder] = useState(null);
-  const [showOrderModal, setShowOrderModal] = useState(false);
   const [pagination, setPagination] = useState({});
   const [filterOpen, setFilterOpen] = useState(false);
   const [statusFilter, setStatusFilter] = useState("all");
+  
+  const navigate = useNavigate(); // Add this
 
   useEffect(() => {
     fetchOrders();
@@ -87,8 +87,7 @@ const Orders = () => {
   };
 
   const handleOrderSelect = (order) => {
-    setSelectedOrder(order);
-    setShowOrderModal(true);
+    navigate(`/order/${order._id}`); // Navigate to order page
   };
 
   const handleOrderUpdate = (updatedOrder) => {
@@ -97,7 +96,6 @@ const Orders = () => {
         order._id === updatedOrder._id ? updatedOrder : order
       )
     );
-    setShowOrderModal(false);
     fetchStats();
   };
 
@@ -231,15 +229,6 @@ const Orders = () => {
             onOrderSelect={handleOrderSelect}
             onRefresh={fetchOrders}
           />
-
-          {/* Order Detail Modal */}
-          {showOrderModal && selectedOrder && (
-            <OrderModal
-              order={selectedOrder}
-              onClose={() => setShowOrderModal(false)}
-              onUpdate={handleOrderUpdate}
-            />
-          )}
         </div>
       </div>
     </motion.div>

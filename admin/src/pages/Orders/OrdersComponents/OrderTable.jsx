@@ -15,7 +15,7 @@ import {
   FiFileText,
 } from "react-icons/fi";
 import { useState } from "react";
-import { useNavigate } from "react-router";
+import { useNavigate } from "react-router-dom";
 
 const StatusBadge = ({ status }) => {
   const statusConfig = {

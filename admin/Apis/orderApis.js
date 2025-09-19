@@ -83,3 +83,13 @@ export const downloadInputFile = async (orderId) => {
     throw error;
   }
 };
+
+
+export const getOrderById = async (orderId) => {
+  try {
+    const response = await axiosInstance.get(`/admin/orders/${orderId}`);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+};

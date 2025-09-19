@@ -97,7 +97,7 @@ const getOrderById = async (req, res) => {
       return sendErrorResponse(res, "Order not found", 404);
     }
 
-    sendSuccessResponse(res, order, "Order retrieved successfully");
+    sendSuccessResponse(res, order, "Order retrieved successfully", 200, false);
   } catch (error) {
     sendErrorResponse(res, "Failed to retrieve order", 500, error);
   }
