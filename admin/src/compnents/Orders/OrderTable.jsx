@@ -12,34 +12,34 @@ import {
   FiUser,
   FiChevronDown,
   FiChevronUp,
-  FiFileText
+  FiFileText,
 } from "react-icons/fi";
 import { useState } from "react";
+import { useNavigate } from "react-router";
 
 const StatusBadge = ({ status }) => {
   const statusConfig = {
     pending: {
       icon: FiClock,
       color: "bg-gradient-to-r from-amber-400 to-orange-500 text-white",
-      text: "Pending"
+      text: "Pending",
     },
     processing: {
       icon: FiAlertCircle,
       color: "bg-gradient-to-r from-orange-400 to-red-500 text-white",
-      text: "Processing"
+      text: "Processing",
     },
     completed: {
       icon: FiCheckCircle,
       color: "bg-gradient-to-r from-green-500 to-emerald-500 text-white",
-      text: "Completed"
-    }
+      text: "Completed",
+    },
   };
 
   const config = statusConfig[status] || statusConfig.pending;
   const Icon = config.icon;
-
   return (
-    <motion.span 
+    <motion.span
       whileHover={{ scale: 1.05 }}
       className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${config.color}`}
     >
@@ -64,11 +64,20 @@ const shimmerVariants = {
   },
 };
 
-const OrderTable = ({ orders, loading, pagination, onPageChange, onOrderSelect, onRefresh }) => {
+const OrderTable = ({
+  orders,
+  loading,
+  pagination,
+  onPageChange,
+  onOrderSelect,
+  onRefresh,
+}) => {
   const [sortConfig, setSortConfig] = useState({
     key: null,
     direction: "ascending",
   });
+
+  const navigate = useNavigate();
 
   const requestSort = (key) => {
     let direction = "ascending";
@@ -100,7 +109,7 @@ const OrderTable = ({ orders, loading, pagination, onPageChange, onOrderSelect, 
 
   if (loading) {
     return (
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         className="bg-white dark:bg-gray-900 rounded-xl shadow-md overflow-hidden border border-gray-200 dark:border-gray-700"
@@ -110,7 +119,10 @@ const OrderTable = ({ orders, loading, pagination, onPageChange, onOrderSelect, 
         </div>
         <div className="p-4 space-y-4">
           {[...Array(5)].map((_, i) => (
-            <div key={i} className="flex items-center space-x-4 p-4 border-b border-gray-100 dark:border-gray-800">
+            <div
+              key={i}
+              className="flex items-center space-x-4 p-4 border-b border-gray-100 dark:border-gray-800"
+            >
               <div className="rounded-full bg-gray-200 dark:bg-gray-700 h-10 w-10 relative overflow-hidden">
                 <motion.div
                   variants={shimmerVariants}
@@ -145,7 +157,7 @@ const OrderTable = ({ orders, loading, pagination, onPageChange, onOrderSelect, 
   }
 
   return (
-    <motion.div 
+    <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.3, duration: 0.4 }}
@@ -241,13 +253,19 @@ const OrderTable = ({ orders, loading, pagination, onPageChange, onOrderSelect, 
                   }}
                   // Dark mode hover background
                   style={{
-                    backgroundColor: "transparent"
+                    backgroundColor: "transparent",
                   }}
                 >
                   <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white group-hover:bg-gray-50 dark:group-hover:bg-gray-800/50 transition-colors">
                     #{order._id.slice(-8)}
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap group-hover:bg-gray-50 dark:group-hover:bg-gray-800/50 transition-colors">
+                  <td
+                    className="px-6 py-4 whitespace-nowrap group-hover:bg-gray-50 dark:group-hover:bg-gray-800/50 transition-colors"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      navigate(`/users/user/${order?.user?._id}`);
+                    }}
+                  >
                     <div className="flex items-center">
                       <motion.div
                         whileHover={{ rotate: [0, -5, 0], scale: 1.1 }}
@@ -258,10 +276,10 @@ const OrderTable = ({ orders, loading, pagination, onPageChange, onOrderSelect, 
                       </motion.div>
                       <div className="ml-3">
                         <div className="text-sm font-medium text-gray-900 dark:text-white">
-                          {order.userId?.name || 'Unknown'}
+                          {order.user?.name || "Unknown"}
                         </div>
                         <div className="text-xs text-gray-500 dark:text-cyan-500/70">
-                          {order.userId?.email}
+                          {order.user?.email}
                         </div>
                       </div>
                     </div>
@@ -281,7 +299,7 @@ const OrderTable = ({ orders, loading, pagination, onPageChange, onOrderSelect, 
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400 group-hover:bg-gray-50 dark:group-hover:bg-gray-800/50 transition-colors">
                     {new Date(order.createdAt).toLocaleDateString()}
                   </td>
-                  <td 
+                  <td
                     className="px-6 py-4 whitespace-nowrap text-sm font-medium group-hover:bg-gray-50 dark:group-hover:bg-gray-800/50 transition-colors"
                     onClick={(e) => e.stopPropagation()}
                   >
@@ -295,7 +313,7 @@ const OrderTable = ({ orders, loading, pagination, onPageChange, onOrderSelect, 
                       >
                         <FiEye className="h-5 w-5" />
                       </motion.button>
-                      {order.status === 'processing' && (
+                      {order.status === "processing" && (
                         <motion.button
                           whileHover={{ scale: 1.1, y: -2 }}
                           whileTap={{ scale: 0.9 }}

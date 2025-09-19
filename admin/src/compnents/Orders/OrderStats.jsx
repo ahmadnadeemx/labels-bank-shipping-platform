@@ -39,7 +39,7 @@ const StatCard = ({ icon: Icon, label, value, color, delay }) => (
 const OrderStats = ({ stats }) => {
   return (
     <motion.div 
-      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-6"
+      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 mb-6"
       variants={{
         hidden: { opacity: 0 },
         visible: {
