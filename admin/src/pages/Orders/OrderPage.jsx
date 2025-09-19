@@ -26,6 +26,7 @@ import {
   updateOrder,
   uploadOutputFile,
   downloadInputFile,
+  downloadOutputFile,
 } from "../../../Apis/orderApis";
 import toast from "react-hot-toast";
 import { duration } from "@mui/material";
@@ -124,19 +125,23 @@ const OrderPage = () => {
     }
   };
 
-const handleDownloadInput = () => {
-  if (order?.inputFile?.url) {
-    const link = document.createElement("a");
-    link.href = order.inputFile.url;
-    link.setAttribute("download", order.inputFile.name || "input-file.csv");
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    toast.success("Download started successfully");
-  } else {
-    toast.error("No input file available");
-  }
-};
+  const handleDownloadInput = async () => {
+    try {
+      await downloadInputFile(order._id);
+      toast.success("Download started successfully");
+    } catch (error) {
+      toast.error("Failed to download file");
+    }
+  };
+
+  const handleDownloadOutput = async () => {
+    try {
+      await downloadOutputFile(order._id);
+      toast.success("Download started successfully");
+    } catch (error) {
+      toast.error("Failed to download file");
+    }
+  };
 
   const handleSaveNote = async () => {
     try {
@@ -512,21 +517,20 @@ const handleDownloadInput = () => {
                     />
                   </motion.label>
                 )}
-
                 {order.outputFile && (
-                  <motion.a
+                  <motion.button
                     whileHover={{
-                      y: -2,
+                      y: -4,
                       boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+                      transition: { duration: 0.2 },
                     }}
                     whileTap={{ scale: 0.98 }}
-                    href={order.outputFile.url}
-                    download
+                    onClick={handleDownloadOutput}
                     className="flex-1 xs:flex-none flex items-center justify-center px-4 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-xl hover:from-purple-600 hover:to-pink-600 transition-all shadow-md min-w-[180px]"
                   >
                     <FiDownload className="mr-2 flex-shrink-0" />
                     <span className="truncate">Download Output</span>
-                  </motion.a>
+                  </motion.button>
                 )}
               </div>
 

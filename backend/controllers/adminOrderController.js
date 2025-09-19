@@ -154,6 +154,20 @@ const downloadInputFile = async (req, res) => {
       return sendErrorResponse(res, "File not found", 404);
     }
 
+    // For Cloudinary files, we need to use the proper download URL
+    let downloadUrl = order.inputFile.url;
+
+    // If it's a Cloudinary URL, add download parameter for proper file handling
+    if (downloadUrl.includes("cloudinary.com")) {
+      // Extract public ID from Cloudinary URL
+      const urlParts = downloadUrl.split("/");
+      const publicIdWithExtension = urlParts.slice(-2).join("/");
+      const publicId = publicIdWithExtension.split(".")[0];
+
+      // Create download URL that forces file download
+      downloadUrl = `https://res.cloudinary.com/${process.env.CLOUDINARY_CLOUD_NAME}/raw/upload/fl_attachment/${publicIdWithExtension}`;
+    }
+
     // Set headers for file download
     res.setHeader(
       "Content-Disposition",
@@ -167,7 +181,7 @@ const downloadInputFile = async (req, res) => {
     // Stream the file from Cloudinary or external URL
     const response = await axios({
       method: "GET",
-      url: order.inputFile.url,
+      url: downloadUrl,
       responseType: "stream",
     });
 
@@ -176,7 +190,53 @@ const downloadInputFile = async (req, res) => {
     sendErrorResponse(res, "Failed to download file", 500, error);
   }
 };
+// Download output file
+const downloadOutputFile = async (req, res) => {
+  try {
+    const { orderId } = req.params;
 
+    const order = await Order.findById(orderId);
+
+    if (!order || !order.outputFile) {
+      return sendErrorResponse(res, "Output file not found", 404);
+    }
+
+    // For Cloudinary files, create proper download URL
+    let downloadUrl = order.outputFile.url;
+
+    // If it's a Cloudinary URL, add download parameter
+    if (downloadUrl.includes("cloudinary.com")) {
+      // Extract public ID from Cloudinary URL
+      const urlParts = downloadUrl.split("/");
+      const publicIdWithExtension = urlParts.slice(-2).join("/");
+      const publicId = publicIdWithExtension.split(".")[0];
+
+      // Create download URL that forces file download
+      downloadUrl = `https://res.cloudinary.com/${process.env.CLOUDINARY_CLOUD_NAME}/raw/upload/fl_attachment/${publicIdWithExtension}`;
+    }
+
+    // Set headers for file download
+    res.setHeader(
+      "Content-Disposition",
+      `attachment; filename="${order.outputFile.name}"`
+    );
+    res.setHeader(
+      "Content-Type",
+      order.outputFile.type || "application/octet-stream"
+    );
+
+    // Stream the file
+    const response = await axios({
+      method: "GET",
+      url: downloadUrl,
+      responseType: "stream",
+    });
+
+    response.data.pipe(res);
+  } catch (error) {
+    sendErrorResponse(res, "Failed to download output file", 500, error);
+  }
+};
 // Upload output file
 const uploadOutputFile = async (req, res) => {
   try {
@@ -263,6 +323,7 @@ module.exports = {
   getOrderById,
   updateOrder,
   downloadInputFile,
+  downloadOutputFile,
   uploadOutputFile,
   getOrderStats,
 };
