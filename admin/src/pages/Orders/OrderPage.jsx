@@ -124,14 +124,19 @@ const OrderPage = () => {
     }
   };
 
-  const handleDownloadInput = async () => {
-    try {
-      await downloadInputFile(order._id);
-      toast.success("Download started successfully");
-    } catch (error) {
-      toast.error("Failed to download file");
-    }
-  };
+const handleDownloadInput = () => {
+  if (order?.inputFile?.url) {
+    const link = document.createElement("a");
+    link.href = order.inputFile.url;
+    link.setAttribute("download", order.inputFile.name || "input-file.csv");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    toast.success("Download started successfully");
+  } else {
+    toast.error("No input file available");
+  }
+};
 
   const handleSaveNote = async () => {
     try {
