@@ -22,9 +22,9 @@ import {
   FiPlus,
 } from "react-icons/fi";
 import Header from "../../compnents/Header/Header";
-import OrderStats from "../../compnents/Orders/OrderStats";
-import OrderTable from "../../compnents/Orders/OrderTable";
-import OrderModal from "../../compnents/Orders/OrderModal";
+import OrderStats from "./OrdersComponents/OrderStats";
+import OrderTable from "./OrdersComponents/OrderTable";
+import OrderModal from "./OrdersComponents/OrderModal";
 import { getAdminOrders, getOrderStats } from "../../../Apis/orderApis";
 
 const Orders = () => {
