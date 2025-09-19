@@ -56,12 +56,12 @@ const Login = () => {
         {/* Animated Header */}
         <div className="absolute top-4 left-1/2 transform -translate-x-1/2 text-center">
           <motion.h2
-            className="text-3xl font-bold bg-gradient-to-r from-cyan-600 to-blue-600 dark:from-cyan-400 dark:to-blue-400 bg-clip-text text-transparent"
+            className="text-3xl font-bold bg-gradient-to-r from-cyan-600 to-blue-600 dark:from-cyan-400 dark:to-blue-400 bg-clip-text text-transparent whitespace-nowrap"
             initial={{ y: -20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.1, duration: 0.3 }}
           >
-            Welcome Back
+            Labels Bank
           </motion.h2>
           <motion.div
             className="h-1 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full mt-2 mx-auto"
