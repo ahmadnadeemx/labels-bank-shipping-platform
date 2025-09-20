@@ -24,8 +24,6 @@ import { useAuth } from "@/context/AuthContext";
 const StatusBadge = ({ status }) => {
   const { width, height } = useScreenSize();
 
-  console.log("width : ", width);
-
   const statusConfig = {
     pending: {
       icon: Clock,

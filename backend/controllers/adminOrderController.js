@@ -196,47 +196,27 @@ const downloadOutputFile = async (req, res) => {
     const { orderId } = req.params;
 
     const order = await Order.findById(orderId);
-
-    if (!order || !order.outputFile) {
-      return sendErrorResponse(res, "Output file not found", 404);
+    if (!order || !order.outputFile || !order.outputFile.url) {
+      return res.status(404).json({ message: "File not found" });
     }
 
-    // For Cloudinary files, create proper download URL
-    let downloadUrl = order.outputFile.url;
+    // For Cloudinary files, we can redirect to the URL with download parameter
+    const downloadUrl = order.outputFile.url.replace(
+      "/upload/",
+      "/upload/fl_attachment/"
+    );
 
-    // If it's a Cloudinary URL, add download parameter
-    if (downloadUrl.includes("cloudinary.com")) {
-      // Extract public ID from Cloudinary URL
-      const urlParts = downloadUrl.split("/");
-      const publicIdWithExtension = urlParts.slice(-2).join("/");
-      const publicId = publicIdWithExtension.split(".")[0];
-
-      // Create download URL that forces file download
-      downloadUrl = `https://res.cloudinary.com/${process.env.CLOUDINARY_CLOUD_NAME}/raw/upload/fl_attachment/${publicIdWithExtension}`;
-    }
-
-    // Set headers for file download
     res.setHeader(
       "Content-Disposition",
       `attachment; filename="${order.outputFile.name}"`
     );
-    res.setHeader(
-      "Content-Type",
-      order.outputFile.type || "application/octet-stream"
-    );
-
-    // Stream the file
-    const response = await axios({
-      method: "GET",
-      url: downloadUrl,
-      responseType: "stream",
-    });
-
-    response.data.pipe(res);
+    res.redirect(downloadUrl);
   } catch (error) {
-    sendErrorResponse(res, "Failed to download output file", 500, error);
+    console.error("Download error:", error);
+    res.status(500).json({ message: "Error downloading file" });
   }
 };
+
 // Upload output file
 const uploadOutputFile = async (req, res) => {
   try {

@@ -86,34 +86,8 @@ export const downloadInputFile = async (orderId) => {
 
 export const downloadOutputFile = async (orderId) => {
   try {
-    const response = await axiosInstance.get(
-      `/admin/orders/${orderId}/download-output`,
-      {
-        responseType: 'blob',
-      }
-    );
-
-    // Create blob and download
-    const blob = new Blob([response.data]);
-    const url = window.URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    
-    // Get filename from content-disposition header
-    const contentDisposition = response.headers['content-disposition'];
-    let filename = 'output-file';
-    if (contentDisposition) {
-      const filenameMatch = contentDisposition.match(/filename="?(.+)"?/);
-      if (filenameMatch && filenameMatch.length === 2) {
-        filename = filenameMatch[1];
-      }
-    }
-    
-    link.setAttribute('download', filename);
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    window.URL.revokeObjectURL(url);
+    // This will trigger a download directly
+    window.open(`${import.meta.env.VITE_API_BASE_URL}/api/admin/orders/${orderId}/download-output`, '_blank');
   } catch (error) {
     throw error;
   }

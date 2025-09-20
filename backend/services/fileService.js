@@ -39,7 +39,13 @@ const csvOnlyFilter = (req, file, cb) => {
 const anyFileFilter = (req, file, cb) => {
   cb(null, true);
 };
-
+const pdfOnlyFilter = (req, file, cb) => {
+  if (file.mimetype === "application/pdf") {
+    cb(null, true);
+  } else {
+    cb(new Error("Only PDF files are allowed as output."), false);
+  }
+};
 // Multer configs
 const uploadInput = multer({
   storage,
@@ -50,7 +56,7 @@ const uploadInput = multer({
 const uploadOutput = multer({
   storage,
   fileFilter: anyFileFilter,
-  limits: { fileSize: 200 * 1024 * 1024 }, // bigger limit if needed
+  limits: { fileSize: 200 * 1024 * 1024 },  
 });
 
 // Upload file to Cloudinary (alternative method if needed)
