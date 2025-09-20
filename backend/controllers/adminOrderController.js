@@ -79,7 +79,7 @@ const getAllOrders = async (req, res) => {
       false
     );
   } catch (error) {
-    console.log(error);
+    // console.log(error);
     sendErrorResponse(res, "Failed to retrieve orders", 500, error);
   }
 };
@@ -249,13 +249,17 @@ const uploadOutputFile = async (req, res) => {
 
     // Send email notification to user
     await sendOrderCompletedEmailToUser(
-      order._id,
-      order.userId.name,
-      order.userId.email
+      order?.userId?.name,
+      order?._id?.toString()?.slice(-8),
+      order?.outputFile?.url,
+      "https://labelsbank.vercel.app/dashboard",
+      new Date()?.getFullYear(),
+      order?.userId?.email
     );
 
     sendSuccessResponse(res, order, "Output file uploaded successfully");
   } catch (error) {
+    // console.log(error);
     sendErrorResponse(res, "Failed to upload output file", 500, error);
   }
 };

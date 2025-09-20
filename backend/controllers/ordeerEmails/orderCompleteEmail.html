@@ -5,30 +5,293 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Your Order is Ready</title>
   <style>
-    body { margin:0; font-family: Arial, sans-serif; background:#f4f6f8; }
-    .container { max-width:600px; margin:20px auto; background:#ffffff; border-radius:10px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.1); }
-    .header { background:#27ae60; color:#fff; padding:20px; text-align:center; font-size:20px; font-weight:bold; }
-    .content { padding:30px; color:#333; line-height:1.6; }
-    .content h2 { margin:0 0 15px; color:#27ae60; }
-    .details { background:#f9fafb; padding:15px; border-radius:8px; margin:20px 0; }
-    .details p { margin:5px 0; font-size:14px; }
-    .btn { display:inline-block; background:#27ae60; color:#fff; padding:12px 20px; border-radius:6px; text-decoration:none; font-weight:bold; margin-top:15px; }
-    .footer { background:#ecf0f1; text-align:center; padding:15px; font-size:12px; color:#555; }
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+      background: #f8fafc;
+      color: #334155;
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 620px;
+      margin: 30px auto;
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      animation: fadeIn 0.5s ease-out;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .brand {
+      background-color: #000;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .brand::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+      transform: rotate(30deg);
+    }
+    
+    .brand-text {
+      color: white;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .header {
+background: linear-gradient(135deg, #34d399 0%, #10b981 50%, #047857 100%);
+      color: #fff;
+      padding: 25px 20px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      position: relative;
+      overflow: hidden;
+    }
+  
+    .content {
+      padding: 35px 30px;
+    }
+    
+    .content h2 {
+      margin: 0 0 18px;
+      color: #1e293b;
+      font-weight: 600;
+      font-size: 22px;
+    }
+    
+    .content p {
+      margin-bottom: 20px;
+      font-size: 15.5px;
+      color: #475569;
+    }
+    
+    .highlight {
+      background: #f0fdf4;
+      padding: 22px;
+      border-radius: 12px;
+      margin: 25px 0;
+      border: 1px solid #dcfce7;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      position: relative;
+    }
+    
+    .highlight::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 5px;
+      background: linear-gradient(to bottom, #10b981, #059669);
+      border-radius: 5px 0 0 5px;
+    }
+    
+    .order-details {
+      margin-bottom: 18px;
+    }
+    
+    .detail-row {
+      display: flex;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    
+    .detail-label {
+      flex: 0 0 120px;
+      font-weight: 500;
+      color: #475569;
+      font-size: 14.5px;
+    }
+    
+    .detail-value {
+      flex: 1;
+      font-weight: 500;
+      color: #1e293b;
+    }
+    
+    .status-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 500;
+      background: #dcfce7;
+      color: #166534;
+    }
+    
+    /* Button styles */
+    .btn-container {
+      display: flex;
+      gap: 15px;
+      margin-top: 25px;
+      flex-wrap: wrap;
+    }
+    
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      padding: 14px 26px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      border: none;
+      cursor: pointer;
+      flex: 1;
+      min-width: 180px;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #34d399 0%, #10b981 50%, #047857 100%);
+    }
+    
+    .btn-secondary {
+      background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+    }
+    
+    .btn::after {
+      content: "";
+      position: absolute;
+      left: -100%;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: all 0.6s ease;
+    }
+    
+    .btn:hover::after {
+      left: 100%;
+    }
+    
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    }
+    
+    .btn:active {
+      transform: translateY(0);
+    }
+    
+    .btn-icon {
+      margin-right: 8px;
+      font-size: 16px;
+    }
+    
+    .footer {
+      background: #f1f5f9;
+      text-align: center;
+      padding: 20px;
+      font-size: 13.5px;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 650px) {
+      .container {
+        margin: 15px;
+        border-radius: 12px;
+      }
+      
+      .content {
+        padding: 25px 20px;
+      }
+      
+      .detail-row {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 12px;
+      }
+      
+      .detail-label {
+        margin-bottom: 3px;
+        flex: 1;
+      }
+      
+      .btn {
+        flex: 100%;
+      }
+      
+      .btn-container {
+        flex-direction: column;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="container">
+    <!-- Branding -->
+    <div class="brand">
+      <div class="brand-text">Labels Bank</div>
+    </div>
+
+    <!-- Header -->
     <div class="header">✅ Your Labels Are Ready</div>
+
+    <!-- Content -->
     <div class="content">
       <h2>Hello {{userName}},</h2>
-      <p>Your label creation order has been completed. You can now download your file from your account.</p>
-      <div class="details">
-        <p><strong>Order ID:</strong> {{orderId}}</p>
-        <p><strong>File:</strong> {{fileName}}</p>
-        <p><strong>Status:</strong> Completed</p>
+      <p>Your label creation order has been completed successfully. You can now download your file or visit your dashboard to manage your orders.</p>
+
+      <div class="highlight">
+        <div class="order-details">
+          <div class="detail-row">
+            <div class="detail-label">Order ID:</div>
+            <div class="detail-value">{{orderId}}</div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-label">File Name:</div>
+            <div class="detail-value">{{fileName}}</div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-label">Status:</div>
+            <div class="detail-value"><span class="status-badge">Completed</span></div>
+          </div>
+        </div>
+
+        <div class="btn-container">
+          <a href="{{userDownloadLink}}" class="btn btn-primary">
+            <span class="btn-icon">📄</span> Download Labels
+          </a>
+          <a href="{{userDashboardLink}}" class="btn btn-secondary">
+            <span class="btn-icon">📊</span> Go to Dashboard
+          </a>
+        </div>
       </div>
-      <a href="{{userDownloadLink}}" class="btn">Download Your Labels</a>
+      
+      <p>If you have any questions or need further assistance, please don't hesitate to contact our support team.</p>
     </div>
+
+    <!-- Footer -->
     <div class="footer">
       Labels Bank © {{year}} | Thank you for choosing our service
     </div>

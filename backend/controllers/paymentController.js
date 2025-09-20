@@ -100,8 +100,12 @@ const confirmPayment = async (req, res) => {
       // Send notification to admin
       const user = await User.findById(userId);
       await sendNewOrderEmailToAdmin(
-        payment.orderId._id,
-        user.name,
+        payment?.orderId?._id?.toString().slice(-8), 
+        user?.name,
+        user?.email,
+        payment?.orderId?.inputFile?.url, // ✅ fixed
+        `https://admin-labelsbank.vercel.app/order/${payment?.orderId?._id}`, 
+        new Date().getFullYear(),
         process.env.ADMIN_EMAIL
       );
 
@@ -117,7 +121,7 @@ const confirmPayment = async (req, res) => {
       sendErrorResponse(res, "Payment failed", 400);
     }
   } catch (error) {
-    console.log("error e: ", error);
+    // console.log("error e: ", error);
     sendErrorResponse(res, "Failed to confirm payment", 500, error);
   }
 };

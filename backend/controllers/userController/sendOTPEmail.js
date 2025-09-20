@@ -60,7 +60,7 @@ const sendOTPEmail = async (to, otp) => {
   try {
     await sendEmail(to, subject, html);
   } catch (error) {
-    console.log(error);
+    // console.log(error);
     throw new Error("Error sending OTP email");
   }
 };

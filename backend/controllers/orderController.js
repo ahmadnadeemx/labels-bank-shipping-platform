@@ -61,14 +61,19 @@ const createOrder = async (req, res) => {
     await order.populate("userId", "name email");
 
     // Send email notification to admin
-    await sendNewOrderEmailToAdmin(
-      order._id,
-      order.userId.name,
-      order.userId.email
-    );
+    // await sendNewOrderEmailToAdmin(
+    //   order?._id?.toString().slice(-8),
+    //   order.userId.name,
+    //   order.userId.email,
+    //   inputFile?.url,
+    //   `https://admin-labelsbank.vercel.app/order/${order?._id}`,
+    //   new Date().getFullYear(),
+    //   process.env.ADMIN_EMAIL
+    // );
 
     sendSuccessResponse(res, order, "Order created successfully", 201);
   } catch (error) {
+    // console.log(error);
     sendErrorResponse(res, "Failed to create order", 500, error);
   }
 };
@@ -168,7 +173,13 @@ const getOrderStats = async (req, res) => {
       completed: completedOrders,
     };
 
-    sendSuccessResponse(res, stats, "Order statistics retrieved successfully", 200, false);
+    sendSuccessResponse(
+      res,
+      stats,
+      "Order statistics retrieved successfully",
+      200,
+      false
+    );
   } catch (error) {
     sendErrorResponse(res, "Failed to retrieve order statistics", 500, error);
   }

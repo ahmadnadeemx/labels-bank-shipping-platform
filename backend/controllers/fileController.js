@@ -18,7 +18,7 @@ const uploadFile = async (req, res) => {
     
     sendSuccessResponse(res, fileData, 'File uploaded successfully');
   } catch (error) {
-    console.log(error);
+    // console.log(error);
     sendErrorResponse(res, 'Failed to upload file', 500, error);
   }
 };

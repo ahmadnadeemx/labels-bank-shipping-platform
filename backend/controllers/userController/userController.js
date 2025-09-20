@@ -271,7 +271,7 @@ const handleGetAllUsers = async (req, res) => {
     const sanitizedUsers = users.map((user) => cleanUserObject(user));
     sendSuccessResponse(res, { users: sanitizedUsers }, "", 200, false);
   } catch (error) {
-    console.log(error);
+    // console.log(error);
     sendErrorResponse(res, "Error fetching users", 500, error);
   }
 };
@@ -302,7 +302,7 @@ const handleDeleteUser = async (req, res) => {
       false
     );
   } catch (error) {
-    console.log(error);
+    // console.log(error);
     sendErrorResponse(res, "Error deleting user", 500, error);
   }
 };
