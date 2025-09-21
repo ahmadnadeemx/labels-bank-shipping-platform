@@ -113,7 +113,7 @@ export default function UploadSection({ onFileUpload, isLoading }) {
         {isLoading ? (
           <div className="flex flex-col items-center justify-center">
             <Loader2 className="animate-spin text-indigo-500 mb-4" size={32} />
-            <p className="text-slate-600">Processing your file...</p>
+            <p className="text-slate-600">Uploading your file...</p>
           </div>
         ) : (
           <div className="max-w-md mx-auto">

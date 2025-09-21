@@ -480,7 +480,58 @@ const OrderPage = () => {
                 File Actions
               </h2>
 
-              <div className="flex flex-col md:flex-row xs:flex-wrap gap-3">
+              {/* Upload Output Section */}
+              {order.status === "processing" && (
+                <motion.div
+                  whileHover={{
+                    y: -2,
+                    boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+                    transition: { duration: 0.2 },
+                  }}
+                  whileTap={{ scale: 0.98 }}
+                  className="w-full rounded-2xl border-2 border-dashed border-green-400 dark:border-green-600 bg-green-50/70 dark:bg-green-900/20 flex flex-col items-center justify-center px-6 py-10 cursor-pointer transition-all hover:bg-green-100 dark:hover:bg-green-900 mb-5"
+                  onClick={() =>
+                    document.getElementById("outputUpload").click()
+                  }
+                  onDragOver={(e) => e.preventDefault()}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    if (e.dataTransfer.files.length > 0) {
+                      handleFileUpload({
+                        target: { files: e.dataTransfer.files },
+                      });
+                    }
+                  }}
+                >
+                  {uploading ? (
+                    <div className="flex flex-col items-center gap-3">
+                      {/* Loader */}
+                      <div className="w-10 h-10 border-4 border-green-500 border-t-transparent rounded-full animate-spin"></div>
+                      <p className="text-sm font-medium text-green-700 dark:text-green-300">
+                        Uploading file...
+                      </p>
+                    </div>
+                  ) : (
+                    <>
+                      <FiUpload className="h-8 w-8 text-green-600 dark:text-green-400 mb-3" />
+                      <p className="text-base font-medium text-green-700 dark:text-green-300">
+                        Drop your file here or click to upload
+                      </p>
+                    </>
+                  )}
+                  <input
+                    id="outputUpload"
+                    type="file"
+                    onChange={handleFileUpload}
+                    className="hidden"
+                    disabled={uploading}
+                  />
+                </motion.div>
+              )}
+
+              {/* Download Buttons */}
+              <div className="flex flex-col sm:flex-row gap-3">
+                {/* Download Input */}
                 <motion.button
                   whileHover={{
                     y: -4,
@@ -489,34 +540,13 @@ const OrderPage = () => {
                   }}
                   whileTap={{ scale: 0.98 }}
                   onClick={handleDownloadInput}
-                  className="flex-1 xs:flex-none flex items-center justify-center px-4 py-3 bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-xl hover:from-blue-600 hover:to-indigo-600 transition-all shadow-md min-w-[180px]"
+                  className="flex-1 flex items-center justify-center px-4 py-3 bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-xl hover:from-blue-600 hover:to-indigo-600 transition-all shadow-md min-w-[180px]"
                 >
                   <FiDownload className="mr-2 flex-shrink-0" />
                   <span className="truncate">Download Input</span>
                 </motion.button>
 
-                {order.status === "processing" && (
-                  <motion.label
-                    whileHover={{
-                      y: -4,
-                      boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
-                      transition: { duration: 0.2 },
-                    }}
-                    whileTap={{ scale: 0.98 }}
-                    className="flex-1 xs:flex-none flex items-center justify-center px-4 py-3 bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-xl hover:from-green-600 hover:to-emerald-600 transition-all shadow-md cursor-pointer min-w-[180px]"
-                  >
-                    <FiUpload className="mr-2 flex-shrink-0" />
-                    <span className="truncate">
-                      {uploading ? "Uploading..." : "Upload Output"}
-                    </span>
-                    <input
-                      type="file"
-                      onChange={handleFileUpload}
-                      className="hidden"
-                      disabled={uploading}
-                    />
-                  </motion.label>
-                )}
+                {/* Download Output (if available) */}
                 {order.outputFile && (
                   <motion.button
                     whileHover={{
@@ -526,7 +556,7 @@ const OrderPage = () => {
                     }}
                     whileTap={{ scale: 0.98 }}
                     onClick={handleDownloadOutput}
-                    className="flex-1 xs:flex-none flex items-center justify-center px-4 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-xl hover:from-purple-600 hover:to-pink-600 transition-all shadow-md min-w-[180px]"
+                    className="flex-1 flex items-center justify-center px-4 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-xl hover:from-purple-600 hover:to-pink-600 transition-all shadow-md min-w-[180px]"
                   >
                     <FiDownload className="mr-2 flex-shrink-0" />
                     <span className="truncate">Download Output</span>
@@ -534,14 +564,14 @@ const OrderPage = () => {
                 )}
               </div>
 
-              {/* Helper text for mobile users */}
+              {/* Helper text */}
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-3 text-center">
-                Tap any button to perform the action
+                Upload the output file above, then download files below
               </p>
             </motion.section>
 
             {/* Notes Section */}
-            <motion.section
+            {/* <motion.section
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 }}
@@ -599,7 +629,7 @@ const OrderPage = () => {
                   )}
                 </div>
               )}
-            </motion.section>
+            </motion.section> */}
           </div>
         </motion.div>
       </div>
