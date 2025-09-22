@@ -132,16 +132,20 @@ function Footer() {
           <hr className="my-6 border-gray-700 lg:my-8" />
 
           <div className="sm:flex sm:items-center sm:justify-between">
-            <span className="text-sm sm:text-center">
-              © {new Date().getFullYear()}{" "}
-              <Link href="/#home" className="relative group">
+            <div className="mb-4 md:mb-0 text-lg font-bold group">
+              Powered by{" "}
+              <a
+                href="https://developerahmad.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-purple-500 transition-all duration-300 relative"
+              >
                 <span className="relative">
-                  Labels Bank™
-                  <span className="absolute left-0 -bottom-1 w-0 h-0.5 bg-purple-500 rounded-full transition-all duration-300 group-hover:w-full"></span>
+                  Developer Ahmad
+                  <span className="absolute left-0 -bottom-1 w-0 h-0.5 bg-purple-500 transition-all duration-300 group-hover:w-full"></span>
                 </span>
-              </Link>
-              . All Rights Reserved.
-            </span>
+              </a>
+            </div>
           </div>
         </div>
       </footer>
