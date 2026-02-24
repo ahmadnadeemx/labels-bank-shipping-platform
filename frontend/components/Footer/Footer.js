@@ -16,21 +16,21 @@ function Footer() {
 
   const navLinks = isLogin
     ? [
-        { name: "Home", href: "/#home" },
-        { name: "About", href: "/#about" },
-        { name: "Recharge", href: "/#recharge" },
-        { name: "Contact", href: "/#contact" },
-        { name: "Dashboard", href: "/dashboard" },
-        { name: "Profile", href: "/profile" },
-      ]
+      { name: "Home", href: "/#home" },
+      { name: "About", href: "/#about" },
+      { name: "Recharge", href: "/#recharge" },
+      { name: "Contact", href: "/#contact" },
+      { name: "Dashboard", href: "/dashboard" },
+      { name: "Profile", href: "/profile" },
+    ]
     : [
-        { name: "Home", href: "/#home" },
-        { name: "About", href: "/#about" },
-        { name: "Recharge", href: "/#recharge" },
-        { name: "Contact", href: "/#contact" },
-        { name: "Login", href: "/login" },
-        { name: "Signup", href: "/signup" },
-      ];
+      { name: "Home", href: "/#home" },
+      { name: "About", href: "/#about" },
+      { name: "Recharge", href: "/#recharge" },
+      { name: "Contact", href: "/#contact" },
+      { name: "Login", href: "/login" },
+      { name: "Signup", href: "/signup" },
+    ];
 
   const socialLinks = [
     { icon: <FaFacebook size={20} />, href: "#" },
@@ -131,7 +131,7 @@ function Footer() {
 
           <hr className="my-6 border-gray-700 lg:my-8" />
 
-          <div className="sm:flex sm:items-center sm:justify-between">
+          {/* <div className="sm:flex sm:items-center sm:justify-between">
             <div className="mb-4 md:mb-0 text-lg font-bold group">
               Powered by{" "}
               <a
@@ -146,7 +146,7 @@ function Footer() {
                 </span>
               </a>
             </div>
-          </div>
+          </div> */}
         </div>
       </footer>
     </div>
