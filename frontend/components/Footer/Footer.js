@@ -16,21 +16,21 @@ function Footer() {
 
   const navLinks = isLogin
     ? [
-      { name: "Home", href: "/#home" },
-      { name: "About", href: "/#about" },
-      { name: "Recharge", href: "/#recharge" },
-      { name: "Contact", href: "/#contact" },
-      { name: "Dashboard", href: "/dashboard" },
-      { name: "Profile", href: "/profile" },
-    ]
+        { name: "Home", href: "/#home" },
+        { name: "About", href: "/#about" },
+        { name: "Recharge", href: "/#recharge" },
+        { name: "Contact", href: "/#contact" },
+        { name: "Dashboard", href: "/dashboard" },
+        { name: "Profile", href: "/profile" },
+      ]
     : [
-      { name: "Home", href: "/#home" },
-      { name: "About", href: "/#about" },
-      { name: "Recharge", href: "/#recharge" },
-      { name: "Contact", href: "/#contact" },
-      { name: "Login", href: "/login" },
-      { name: "Signup", href: "/signup" },
-    ];
+        { name: "Home", href: "/#home" },
+        { name: "About", href: "/#about" },
+        { name: "Recharge", href: "/#recharge" },
+        { name: "Contact", href: "/#contact" },
+        { name: "Login", href: "/login" },
+        { name: "Signup", href: "/signup" },
+      ];
 
   const socialLinks = [
     { icon: <FaFacebook size={20} />, href: "#" },
@@ -147,6 +147,7 @@ function Footer() {
               </a>
             </div>
           </div> */}
+          <p className="text-center">Powered by Hat Tech Media</p>
         </div>
       </footer>
     </div>

@@ -25,7 +25,7 @@ const UserInfoSideBar = () => {
           Labels Bank
         </h1>
         <p className="text-sm italic text-gray-500 dark:text-gray-400 mt-1">
-          --- Smart labels, smart sale ---
+          --- Powered by Hat Tech Media ---
         </p>
       </div>
     </div>
